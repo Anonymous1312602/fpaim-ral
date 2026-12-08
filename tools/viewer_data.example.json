@@ -1,0 +1,31 @@
+{
+  "notes": [
+    "Copy to tools/viewer_data.json, edit, then run: python tools/export_viewer_assets.py batch tools/viewer_data.json",
+    "{scene} and {method} in the path templates are replaced by the ids below. Relative paths are relative to this file.",
+    "bounds = [xmin, ymin, zmin, xmax, ymax, zmax]: world coordinates of the first and last voxel centre of the SDF grid.",
+    "The 'unknown' template is optional: it is used only for methods where that file exists.",
+    "Per scene you may add \"skip\": [\"isdf\"] and \"overrides\": {\"nvblox\": {\"sdf\": \"/other/path.npy\", \"mesh\": null, \"order\": \"zyx\"}}."
+  ],
+  "reference": "gt",
+  "default": "fpaim_m",
+  "colormap": {"min": -1.0, "max": 2.0},
+  "options": {"order": "xyz", "negate": false, "max_dim": 256, "max_faces": 200000},
+  "paths": {
+    "mesh": "/path/to/results/{scene}/{method}/mesh.ply",
+    "sdf": "/path/to/results/{scene}/{method}/sdf.npy",
+    "unknown": "/path/to/results/{scene}/{method}/unknown.npy"
+  },
+  "methods": [
+    {"id": "nvblox", "label": "nvblox"},
+    {"id": "isdf", "label": "iSDF"},
+    {"id": "lgsdf", "label": "LGSDF"},
+    {"id": "fpaim_m", "label": "FP-AIM_M"},
+    {"id": "fpaim_f", "label": "FP-AIM_F"},
+    {"id": "gt", "label": "GT"}
+  ],
+  "scenes": [
+    {"id": "Rs_int", "bounds": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0]},
+    {"id": "Merom_0_int", "bounds": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0]},
+    {"id": "Ihlen_0_int", "bounds": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0]}
+  ]
+}

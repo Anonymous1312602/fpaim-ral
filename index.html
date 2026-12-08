@@ -3,263 +3,1281 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Keep the page out of search engines so the paper title cannot surface it and de-anonymize the authors during review. -->
-  <meta name="robots" content="noindex, nofollow">
-
-  <!-- Anonymous: no author, no affiliation, no analytics, no external account-linked embeds (no YouTube/Drive). -->
+  <meta name="description" content="FP-AIM: Floorplan-Aware Alignment and Implicit Mapping for Sparse-Ranging Micro-Quadrotors. IEEE Robotics and Automation Letters (RA-L). Project page.">
   <title>FP-AIM: Floorplan-Aware Alignment and Implicit Mapping for Sparse-Ranging Micro-Quadrotors</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 14h72v72H14zM14 52h34M62 52h24M48 14v22' fill='none' stroke='%23232b34' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <style>
     :root{
-      --ink:#363636;
-      --body:#4a4a4a;
-      --muted:#7a7a7a;
-      --btn:#363636;
-      --btn-hover:#4f4f4f;
-      --line:#ededed;
-      --bg:#ffffff;
-      --hero-w:1000px;
-      --text-w:760px;
+      --ink:#24272b;
+      --body:#444b53;
+      --muted:#737b85;
+      --line:#e7e9ec;
+      --soft:#f7f8fa;
+      --panel:#ffffff;
+      --accent:#3f6fb6;
+      --accent-2:#7456a7;
+      --accent-3:#3d8b74;
+      --accent-4:#bf6d38;
+      --dark:#26292d;
+      --max:1120px;
+      --text:820px;
+      --shadow:0 8px 28px rgba(26,31,38,.07);
     }
-    *{box-sizing:border-box;}
-    html{-webkit-text-size-adjust:100%;}
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     body{
-      margin:0;background:var(--bg);color:var(--body);
-      font-family:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      line-height:1.6;font-size:17px;
+      margin:0;
+      background:#fff;
+      color:var(--body);
+      font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      font-size:17px;
+      line-height:1.62;
     }
-    a{color:#3273dc;text-decoration:none;}
-    a:hover{text-decoration:underline;}
+    img,video,iframe,canvas{max-width:100%}
+    a{color:#2f67b1;text-decoration:none}
+    a:hover{text-decoration:underline}
+    strong{color:var(--ink)}
+    section[id]{scroll-margin-top:52px}
 
-    /* ---------- Hero ---------- */
-    .hero{padding:70px 24px 28px;text-align:center;}
-    .hero-inner{max-width:var(--hero-w);margin:0 auto;}
-    .title{
-      color:var(--ink);font-weight:600;
-      font-size:clamp(26px,4vw,38px);line-height:1.25;text-wrap:balance;
-      letter-spacing:-0.01em;margin:0 0 26px;
+    .container{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+    .narrow{max-width:var(--text);margin:0 auto}
+    .section{padding:68px 0}
+    .divider{border:0;border-top:1px solid var(--line);margin:0}
+    h2.section-title{
+      margin:0 0 1rem;
+      color:var(--ink);
+      font-size:clamp(1.65rem,3vw,2.15rem);
+      line-height:1.2;
+      text-align:center;
+      letter-spacing:-.025em;
     }
-    .authors{font-size:19px;color:var(--ink);margin:0 0 4px;font-weight:500;}
-    .affil{font-size:16px;color:var(--muted);margin:0 0 6px;}
-    .review-note{font-size:15px;color:var(--muted);margin:10px 0 0;font-style:italic;}
+    .section-lead{
+      max-width:790px;
+      margin:0 auto 2rem;
+      text-align:center;
+      color:#5a626c;
+    }
+    .section-title::after{
+      content:"";
+      display:block;
+      width:50px;height:3px;
+      margin:14px auto 0;
+      border-radius:2px;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    }
+    h3.sub-title{text-align:center;color:var(--ink);margin:2.2rem 0 .8rem;font-size:1.12rem}
 
-    /* ---------- Link buttons ---------- */
-    .buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:30px 0 4px;}
+    /* Sticky project navigation */
+    .subnav{
+      position:fixed;
+      left:0;right:0;top:0;
+      z-index:30;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--line);
+      transform:translateY(-110%);
+      transition:transform .22s ease;
+    }
+    .subnav.visible{transform:translateY(0)}
+    .subnav-inner{
+      width:min(var(--max),calc(100% - 24px));
+      margin:0 auto;
+      display:flex;
+      gap:.15rem;
+      justify-content:center;
+      overflow-x:auto;
+      padding:.58rem 0;
+    }
+    .subnav a{
+      flex:none;
+      color:#535962;
+      font-size:.8rem;
+      font-weight:650;
+      padding:.34rem .7rem;
+      border-radius:7px;
+      white-space:nowrap;
+    }
+    .subnav a:hover{background:#f2f3f5;text-decoration:none}
+    .subnav a.active{background:#2d3035;color:#fff}
+    @media(max-width:820px){.subnav-inner{justify-content:flex-start}}
+
+    /* Hero */
+    .hero{padding:76px 0 26px;text-align:center}
+    .hero h1{
+      max-width:1060px;
+      margin:0 auto;
+      color:var(--ink);
+      font-size:clamp(2rem,4.7vw,3.1rem);
+      line-height:1.16;
+      letter-spacing:-.038em;
+      font-weight:720;
+      text-wrap:balance;
+    }
+    .venue{margin:1.5rem 0 .15rem;color:var(--ink);font-size:1.14rem;font-weight:650}
+    .authors{margin:.1rem 0;color:#555d66;font-size:1.02rem}
+    .affil{margin:.35rem 0 0;color:#626a74;font-size:.92rem}
+    .affil-note{margin:.2rem 0 0;color:var(--muted);font-size:.8rem}
+    .authors sup,.affil sup,.affil-note sup{font-size:.68em}
+    .review-badge{
+      display:inline-block;
+      margin-top:.7rem;
+      padding:.28rem .85rem;
+      border-radius:999px;
+      background:#f3f4f6;
+      border:1px solid #e6e8eb;
+      color:#686f78;
+      font-size:.82rem;
+    }
+    .buttons{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-top:1.65rem}
     .btn{
-      display:inline-flex;align-items:center;gap:8px;
-      background:var(--btn);color:#fff;font-size:15px;font-weight:500;
-      padding:9px 20px;border-radius:999px;line-height:1;
-      transition:background-color .15s ease;
+      display:inline-flex;align-items:center;gap:.48rem;
+      background:#2c3035;color:#fff;
+      border-radius:999px;
+      padding:.66rem 1.15rem;
+      font-size:.88rem;
+      font-weight:650;
+      line-height:1;
+      transition:transform .15s ease,background .15s ease;
     }
-    .btn:hover{background:var(--btn-hover);text-decoration:none;}
-    .btn:focus-visible{outline:3px solid #9bb8e8;outline-offset:2px;}
-    .btn svg{width:17px;height:17px;fill:currentColor;flex:0 0 auto;}
+    .btn:hover{background:#42474e;text-decoration:none;transform:translateY(-1px)}
+    .btn svg{width:16px;height:16px;fill:currentColor}
 
-    /* ---------- Teaser ---------- */
-    .teaser{max-width:var(--hero-w);margin:40px auto 0;padding:0 24px;}
-    .teaser img,.teaser video{
-      width:100%;height:auto;display:block;border-radius:8px;
-      border:1px solid var(--line);background:#fafafa;
+    /* Top result cards */
+    .stat-wrap{padding:28px 0 54px}
+    .stat-grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:1rem;
     }
-    .teaser .cap{font-size:15px;color:var(--muted);margin-top:14px;text-align:center;font-style:italic;}
-
-    /* ---------- Sections ---------- */
-    .section{padding:50px 24px;}
-    .section-inner{max-width:var(--hero-w);margin:0 auto;}
-    .section h2{
-      color:var(--ink);font-weight:600;font-size:30px;
-      text-align:center;margin:0 0 26px;
+    .stat-card{
+      --card-accent:var(--accent);
+      position:relative;
+      border:1px solid var(--line);
+      border-radius:13px;
+      background:#fff;
+      min-height:176px;
+      padding:1.3rem 1.15rem 1.1rem;
+      text-align:center;
+      box-shadow:0 1px 3px rgba(0,0,0,.025);
+      overflow:hidden;
+      cursor:pointer;
+      opacity:0;
+      transform:translateY(15px);
+      transition:opacity .45s ease,transform .22s ease,box-shadow .22s ease,border-color .22s ease;
     }
-    .narrow{max-width:var(--text-w);margin:0 auto;}
-    .abstract p{margin:0 0 16px;text-align:justify;}
-    .keywords{font-size:15px;color:var(--muted);text-align:center;margin-top:22px;}
-    .keywords b{color:var(--ink);font-weight:600;}
-
-    /* ---------- Media blocks ---------- */
-    figure{margin:0;}
-    figure + figure{margin-top:34px;}
-    video.block,figure img{
-      width:100%;height:auto;display:block;border-radius:8px;
-      border:1px solid var(--line);background:#fafafa;
+    .stat-card.show{opacity:1;transform:translateY(0)}
+    .stat-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--card-accent)}
+    .stat-card:hover,.stat-card.selected{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--card-accent) 45%,#ddd)}
+    .stat-number{display:block;margin-top:.12rem;color:var(--ink);font-weight:760;font-size:1.55rem;line-height:1.17;letter-spacing:-.025em}
+    .stat-label{display:block;margin-top:.55rem;color:#626a74;font-size:.84rem;line-height:1.45}
+    .stat-hint{display:block;margin-top:.65rem;color:var(--card-accent);font-size:.7rem;font-weight:700}
+    .stat-detail{
+      max-height:0;
+      overflow:hidden;
+      opacity:0;
+      max-width:760px;
+      margin:0 auto;
+      transition:max-height .3s ease,opacity .25s ease,margin .25s ease;
     }
-    figcaption{font-size:15px;color:var(--muted);margin-top:14px;line-height:1.55;text-align:center;}
-    figcaption b{color:var(--ink);font-weight:600;}
-    .video-embed{position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#000;}
-    .video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+    .stat-detail.open{max-height:420px;opacity:1;margin-top:1.2rem}
+    .stat-detail-inner{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem;text-align:left;font-size:.92rem}
+    .stat-detail-inner p{margin:.35rem 0}
 
-    /* ---------- Code ---------- */
-    .code-note{max-width:var(--text-w);margin:0 auto;text-align:center;}
-    .code-note p{margin:0;}
+    /* Media */
+    figure{margin:0}
+    .media-card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 3px 16px rgba(20,25,32,.045)}
+    .media-card img{display:block;width:100%;height:auto;background:#fff}
+    .caption{margin:.85rem auto 0;max-width:920px;color:var(--muted);font-size:.86rem;line-height:1.48;text-align:center}
+    .caption strong{font-weight:700}
+    .teaser{padding:0 0 60px}
 
-    /* ---------- BibTeX ---------- */
+    /* Abstract */
+    .abstract-text p{margin:.2rem 0 1rem;text-align:justify}
+    .keywords{font-size:.9rem;color:var(--muted);text-align:center;margin-top:1.4rem}
+    .mini-note{font-size:.82rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+
+    /* Contributions */
+    .card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+    .info-card{
+      --card-accent:var(--accent);
+      position:relative;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:1.35rem 1.25rem;
+      min-height:210px;
+      overflow:hidden;
+      opacity:0;transform:translateY(14px);
+      transition:opacity .45s ease,transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+    }
+    .info-card.show{opacity:1;transform:none}
+    .info-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--card-accent)}
+    .info-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#dce0e6}
+    .info-index{font-size:1.3rem;font-weight:800;color:var(--card-accent);line-height:1;margin-bottom:.75rem}
+    .info-card h3{font-size:1.03rem;line-height:1.3;margin:0 0 .55rem;color:var(--ink)}
+    .info-card p{font-size:.9rem;line-height:1.52;margin:0;color:#5f6670}
+
+    /* Method */
+    .flow{
+      display:flex;align-items:stretch;justify-content:center;gap:.4rem;
+      margin:1.65rem 0 1rem;
+    }
+    .flow-node{
+      flex:1;
+      min-width:0;
+      border:1px solid #dfe2e6;
+      border-radius:10px;
+      background:#fff;
+      padding:.9rem .6rem;
+      text-align:center;
+      cursor:pointer;
+      transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease;
+    }
+    .flow-node:hover{transform:translateY(-2px);border-color:#aeb5bd}
+    .flow-node.active{background:#2c3035;border-color:#2c3035;color:#fff}
+    .flow-node .n{font-size:.68rem;font-weight:800;opacity:.68;letter-spacing:.02em}
+    .flow-node .label{font-size:.84rem;font-weight:700;line-height:1.3;margin-top:.28rem}
+    .flow-arrow{align-self:center;color:#bbc0c7;font-size:1.2rem}
+    .flow-detail{max-width:900px;margin:1rem auto 0;padding:1rem 1.2rem;background:#f7f8fa;border:1px solid var(--line);border-radius:10px}
+    .flow-detail h3{margin:0 0 .35rem;color:var(--ink);font-size:1rem}
+    .flow-detail p{margin:0;font-size:.9rem}
+    .method-figure{margin-top:1.7rem}
+    .method-note{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem
+    }
+    .method-note div{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:1rem}
+    .method-note b{display:block;color:var(--ink);font-size:.86rem;margin-bottom:.28rem}
+    .method-note span{display:block;color:#666e77;font-size:.82rem;line-height:1.48}
+
+    /* Interactive explorer */
+    .explorer{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);padding:1.1rem}
+    .ex-bar{display:flex;flex-wrap:wrap;gap:.7rem 1.8rem;align-items:center;margin-bottom:.9rem}
+    .ex-group{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+    .ex-group[hidden]{display:none}
+    .ex-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+    .chips{display:flex;gap:.35rem;flex-wrap:wrap}
+    .chip{
+      border:1px solid #dfe2e6;background:#fff;border-radius:999px;
+      padding:.38rem .85rem;font:inherit;font-size:.8rem;font-weight:650;line-height:1.2;color:#535962;cursor:pointer;
+      transition:background .15s ease,color .15s ease,border-color .15s ease;
+    }
+    .chip:hover{border-color:#aeb5bd}
+    .chip[aria-checked="true"]{background:#2c3035;border-color:#2c3035;color:#fff}
+    .ex-placeholder{
+      margin:0 0 .9rem;padding:.55rem .85rem;border-radius:9px;
+      background:#fdf6ec;border:1px solid #f1dfc4;color:#7a5524;font-size:.82rem;line-height:1.45;
+    }
+    .ex-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:.9rem}
+    .explorer.single .ex-slices{grid-template-rows:1fr}
+    .ex-view{
+      position:relative;min-height:450px;overflow:hidden;
+      border:1px solid var(--line);border-radius:12px;
+      background:linear-gradient(#fcfcfd,#f2f4f7);
+    }
+    #ex-canvas{position:absolute;inset:0}
+    #ex-canvas canvas{display:block;width:100%;height:100%;max-width:none;cursor:grab;touch-action:none}
+    #ex-canvas canvas:active{cursor:grabbing}
+    #ex-canvas.no-webgl{display:grid;place-items:center;padding:2rem;text-align:center;color:var(--muted);font-size:.88rem}
+    .ex-tag{
+      position:absolute;left:.7rem;top:.65rem;pointer-events:none;
+      background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:7px;
+      padding:.22rem .6rem;font-size:.76rem;font-weight:700;color:var(--ink);
+    }
+    .ex-tools{position:absolute;right:.6rem;top:.6rem;display:flex;gap:.35rem}
+    .ex-tool{
+      border:1px solid #dfe2e6;background:rgba(255,255,255,.92);border-radius:7px;
+      padding:.26rem .6rem;font:inherit;font-size:.74rem;font-weight:650;color:#535962;cursor:pointer;
+    }
+    .ex-tool:hover{border-color:#aeb5bd}
+    .ex-tool[aria-pressed="true"]{background:#2c3035;border-color:#2c3035;color:#fff}
+    .ex-status{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
+      background:rgba(38,41,45,.86);color:#fff;border-radius:8px;padding:.4rem .85rem;font-size:.8rem;
+    }
+    .ex-status[hidden]{display:none}
+    .ex-hint{position:absolute;left:50%;bottom:.5rem;transform:translateX(-50%);margin:0;padding:.12rem .6rem;border-radius:999px;background:rgba(255,255,255,.82);white-space:nowrap;font-size:.72rem;color:var(--muted);pointer-events:none}
+    .ex-slices{display:grid;grid-template-rows:1fr 1fr;gap:.9rem;min-width:0}
+    .ex-slice{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;min-width:0}
+    .ex-slice[hidden]{display:none}
+    .ex-slice figcaption{
+      display:flex;align-items:center;gap:.6rem;
+      padding:.42rem .7rem;border-bottom:1px solid var(--line);
+      font-size:.8rem;font-weight:700;color:var(--ink);min-height:2.35rem;
+    }
+    .ex-slice figcaption .kind{font-weight:600;color:var(--muted);white-space:nowrap}
+    .ex-slice select{
+      font:inherit;font-size:.78rem;font-weight:700;color:var(--ink);
+      border:1px solid #dfe2e6;border-radius:6px;background:#fff;padding:.12rem .3rem;max-width:11rem;
+    }
+    .ex-read{margin-left:auto;font-weight:650;color:var(--muted);font-size:.74rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .ex-read b{color:var(--ink);font-weight:700;margin-right:.5rem}
+    .ex-slice-box{position:relative;flex:1;min-height:180px;background:var(--soft)}
+    .ex-slice-box canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;cursor:crosshair}
+    .ex-controls{
+      display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;
+      margin-top:.9rem;padding:.75rem .9rem;
+      background:var(--soft);border:1px solid var(--line);border-radius:10px;
+    }
+    .seg{display:inline-flex;border:1px solid #dfe2e6;border-radius:8px;overflow:hidden;background:#fff}
+    .seg button{border:0;background:none;padding:.4rem .85rem;font:inherit;font-size:.8rem;font-weight:700;color:#535962;cursor:pointer}
+    .seg button + button{border-left:1px solid #dfe2e6}
+    .seg button[aria-checked="true"]{background:#2c3035;color:#fff}
+    .ex-slider{flex:1 1 280px;display:flex;align-items:center;gap:.6rem;font-size:.76rem;color:var(--muted);font-weight:650}
+    .ex-slider input{flex:1;min-width:0;accent-color:#2c3035;cursor:pointer}
+    .ex-pos{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:.86rem;min-width:6.6em}
+    .ex-check{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;color:#535962;cursor:pointer}
+    .ex-check input{accent-color:#2c3035}
+    .ex-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;margin-top:.8rem;font-size:.76rem;color:var(--muted)}
+    .ex-cbar{position:relative;flex:1 1 260px;max-width:420px;padding-bottom:1.05rem}
+    .ex-cbar canvas{display:block;width:100%;height:12px;border-radius:3px}
+    .ex-cbar span{position:absolute;bottom:0;font-variant-numeric:tabular-nums}
+    #ex-cmin{left:0}#ex-cmax{right:0}#ex-czero{transform:translateX(-50%)}
+    .ex-key{display:inline-flex;align-items:center;gap:.4rem}
+    .ex-key i{display:inline-block;width:14px;height:10px;border-radius:2px;border:1px solid #d4d8dd}
+    :is(.chip,.seg button,.ex-tool,.ex-slider input,.ex-check input,.ex-slice select,.flow-node,.stat-card,.btn,.copy-btn):focus-visible{outline:3px solid #9bb8e8;outline-offset:2px}
+
+    /* Results */
+    .protocol-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin:0 0 1.4rem}
+    .protocol-item{background:#f8f9fb;border:1px solid var(--line);border-radius:9px;padding:.8rem;text-align:center}
+    .protocol-item strong{display:block;font-size:1rem}
+    .protocol-item span{font-size:.75rem;color:var(--muted);line-height:1.35;display:block;margin-top:.15rem}
+    .chart-wrap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:1rem 1rem .6rem;box-shadow:0 2px 10px rgba(20,25,32,.035)}
+    .chart-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-bottom:.5rem}
+    .chart-title{font-size:.86rem;font-weight:700;color:var(--ink)}
+    #map-chart{width:100%;height:330px;display:block}
+    .legend{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font-size:.76rem;color:#5d6570;margin:.4rem 0 .5rem}
+    .legend span{display:inline-flex;align-items:center;gap:.35rem}
+    .swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+    .outcome{display:grid;grid-template-columns:5.2rem 1fr;gap:.55rem .8rem;align-items:center;padding:.4rem .2rem}
+    .outcome-name{font-size:.84rem;font-weight:700;color:var(--ink);text-align:right}
+    .outcome-bar{display:flex;gap:2px;height:30px;border-radius:6px;overflow:hidden}
+    .outcome-bar span{display:flex;align-items:center;justify-content:center;min-width:0;color:#fff;font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+    .seg-ok{background:#3d8b74}.seg-false{background:#bf6d38}.seg-none{background:#8b929b}
+    .table-scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:1rem}
+    table{border-collapse:collapse;width:100%;font-size:.82rem;min-width:690px}
+    th,td{padding:.62rem .7rem;border-bottom:1px solid #eceef0;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+    th{background:#2c3035;color:#fff;font-weight:650}
+    tbody tr:last-child td{border-bottom:0}
+    tbody tr:hover{background:#fafbfc}
+    td.ours{background:#eff6f2;color:#225d4d}
+    td.best{font-weight:760}
+    td.second{text-decoration:underline;text-underline-offset:3px}
+    tr.avg td{border-top:2px solid #dfe2e6}
+    tr.sep td{border-top:2px solid #dfe2e6}
+    tr.avg td:first-child{font-weight:700;color:var(--ink)}
+    .pm{color:var(--muted);font-size:.9em;font-weight:400}
+    .table-note{font-size:.78rem;color:var(--muted);margin:.6rem .1rem 0}
+
+    /* Ablations */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+    .two-col>*{min-width:0}
+    .callout{
+      border:1px solid var(--line);border-radius:12px;background:#fff;padding:1.15rem 1.2rem;
+      box-shadow:0 2px 10px rgba(20,25,32,.025)
+    }
+    .callout h3{margin:.05rem 0 .45rem;color:var(--ink);font-size:1.03rem}
+    .callout p{margin:.35rem 0;font-size:.88rem}
+    .compact-table table{min-width:0;font-size:.79rem}
+    .compact-table th,.compact-table td{padding:.52rem .55rem}
+    .runtime-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1rem}
+    .runtime-item{border:1px solid var(--line);border-radius:9px;padding:.9rem;text-align:center;background:#fafbfc}
+    .runtime-item strong{display:block;font-size:1.05rem}
+    .runtime-item span{display:block;color:var(--muted);font-size:.75rem;line-height:1.35;margin-top:.15rem}
+
+    /* Drift study */
+    .card-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card-grid.three .info-card{min-height:0}
+    .fig-narrow{max-width:800px;margin:2rem auto 0}
+    .fig-mid{max-width:940px;margin:2rem auto 0}
+    #drift-chart{width:100%;height:320px;display:block}
+    .rw-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:1.6rem;align-items:start}
+    .rw-grid>*{min-width:0}
+    .rw-text p{margin:.1rem 0 .9rem;font-size:.95rem}
+    td.yes{color:#225d4d;font-weight:700}
+
+    /* Video */
+    .video-frame{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:var(--shadow)}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+    /* Code / BibTeX */
+    .code-note{max-width:760px;margin:0 auto;text-align:center}
     pre{
-      background:#f5f5f5;border:1px solid var(--line);border-radius:8px;
-      padding:18px 20px;overflow-x:auto;font-size:14px;line-height:1.5;
-      color:#444;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-      max-width:var(--text-w);margin:0 auto;
+      max-width:820px;margin:0 auto;
+      background:#1f2226;color:#d8dce2;
+      border-radius:10px;padding:1.2rem 1.35rem;
+      overflow:auto;font-size:.8rem;line-height:1.55;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     }
+    .bib-wrap{position:relative;max-width:820px;margin:0 auto}
+    .copy-btn{position:absolute;right:.7rem;top:.7rem;border:0;border-radius:6px;background:#3a3e44;color:#fff;padding:.36rem .65rem;font-size:.7rem;cursor:pointer}
+    .copy-btn:hover{background:#50565e}
 
-    /* ---------- Footer ---------- */
-    footer{padding:40px 24px 64px;text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);}
-    footer p{margin:6px 0;}
+    footer{padding:42px 20px 60px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem}
+    footer p{margin:.25rem 0}
 
-    .divider{border:none;border-top:1px solid var(--line);max-width:var(--hero-w);margin:0 auto;}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+    .reveal.show{opacity:1;transform:none}
 
-    @media (max-width:600px){
-      body{font-size:16px;}
-      .hero{padding:48px 20px 24px;}
-      .section{padding:38px 20px;}
-      .section h2{font-size:25px;}
+    @media(max-width:900px){
+      .stat-grid{grid-template-columns:1fr 1fr}
+      .two-col,.rw-grid{grid-template-columns:1fr}
+      .card-grid{grid-template-columns:1fr 1fr}
+      .card-grid.three{grid-template-columns:1fr}
+      .method-note{grid-template-columns:1fr}
+      .runtime-grid,.protocol-strip{grid-template-columns:1fr 1fr}
+      .flow{flex-wrap:wrap}
+      .flow-node{flex:1 1 28%}
+      .flow-arrow{display:none}
+      .ex-grid{grid-template-columns:1fr}
+      .ex-view{min-height:380px}
+      .ex-slices{grid-template-rows:none;grid-template-columns:1fr 1fr}
+      .explorer.single .ex-slices{grid-template-columns:1fr}
     }
-    @media (prefers-reduced-motion:reduce){
-      .btn{transition:none;}
+    @media(max-width:640px){
+      body{font-size:16px}
+      .hero{padding-top:56px}
+      .section{padding:48px 0}
+      .container{width:min(var(--max),calc(100% - 26px))}
+      .stat-grid,.card-grid{grid-template-columns:1fr}
+      .info-card{min-height:0}
+      .flow-node{flex:1 1 45%}
+      .runtime-grid,.protocol-strip{grid-template-columns:1fr}
+      .hero h1{font-size:2rem}
+      .explorer{padding:.7rem}
+      .ex-view{min-height:320px}
+      .ex-slices{grid-template-columns:1fr}
+      .ex-hint{display:none}
+      .ex-tag{top:auto;bottom:.6rem}
+      .outcome-bar .sm{font-size:0}
+      .outcome{grid-template-columns:1fr;gap:.2rem}
+      .outcome-name{text-align:left}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+      .reveal,.stat-card,.info-card{opacity:1;transform:none}
     }
   </style>
 </head>
 <body>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="hero-inner">
-      <h1 class="title">FP-AIM: Floorplan-Aware Alignment and Implicit Mapping<br>for Sparse-Ranging Micro-Quadrotors</h1>
+<nav class="subnav" id="subnav" aria-label="Section navigation">
+  <div class="subnav-inner">
+    <a href="#abstract">Abstract</a>
+    <a href="#contributions">Contributions</a>
+    <a href="#method">Method</a>
+    <a href="#explorer">Interactive</a>
+    <a href="#alignment">Alignment</a>
+    <a href="#mapping">Mapping</a>
+    <a href="#ablations">Ablations</a>
+    <a href="#drift">Drift</a>
+    <a href="#realworld">Real World</a>
+    <a href="#video">Video</a>
+    <a href="#code">Code</a>
+  </div>
+</nav>
 
-      <p class="authors">Anonymous Submission</p>
-      <p class="review-note">Paper under double-anonymous review</p>
+<header class="hero" id="top">
+  <div class="container">
+    <h1>FP-AIM: Floorplan-Aware Alignment and Implicit Mapping<br>for Sparse-Ranging Micro-Quadrotors</h1>
+    <p class="venue">IEEE Robotics and Automation Letters (RA-L)</p>
+    <p class="authors">Jeongeon Lee<sup>1,&dagger;</sup>, Seongwon Kim<sup>2,&dagger;</sup>, Pyojin Kim<sup>2,*</sup>, Kyungdon Joo<sup>1,*</sup></p>
+    <p class="affil"><sup>1</sup>Ulsan National Institute of Science and Technology (UNIST) &nbsp;&middot;&nbsp; <sup>2</sup>Gwangju Institute of Science and Technology (GIST)</p>
+    <p class="affil-note"><sup>&dagger;</sup>Equal contribution &nbsp;&nbsp; <sup>*</sup>Corresponding authors</p>
+    <span class="review-badge">Accepted November 2026</span>
 
-      <div class="buttons">
-        <!-- Paper PDF: place the anonymized submission at assets/paper.pdf (strip metadata / blank pdfauthor first). -->
-        <a class="btn" href="assets/paper.pdf">
-          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0z"/></svg>
-          Paper
-        </a>
-        <a class="btn" href="#video">
-          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg>
-          Video
-        </a>
-        <a class="btn" href="#code">
-          <svg viewBox="0 0 640 512" aria-hidden="true"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zM480 96c-12.5 12.5-12.5 32.8 0 45.3L538.7 200 480 258.7c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l80-80c12.5-12.5 12.5-32.8 0-45.3l-80-80c-12.5-12.5-32.8-12.5-45.3 0zm-320 0c-12.5-12.5-32.8-12.5-45.3 0l-80 80c-12.5 12.5-12.5 32.8 0 45.3l80 80c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L101.3 200 160 141.3c12.5-12.5 12.5-32.8 0-45.3z"/></svg>
-          Code
-        </a>
-        <!-- Code/Data links omitted during double-anonymous review (a group-named GitHub URL would de-anonymize).
-             Add the repository link in the camera-ready version, e.g.:
-             <a class="btn" href="https://github.com/your-org/your-repo">Code</a> -->
-      </div>
+    <div class="buttons">
+      <!-- Paper PDF: assets/paper.pdf. Replace it with the camera-ready PDF. -->
+      <a class="btn" href="assets/paper.pdf" aria-label="Open paper PDF">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0z"/></svg>
+        Paper
+      </a>
+      <a class="btn" href="#video" aria-label="Jump to supplementary video">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg>
+        Video
+      </a>
+      <a class="btn" href="#explorer" aria-label="Jump to interactive reconstruction explorer">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M234.5 5.7c13.9-5 29.1-5 43.1 0l192 68.6C495 83.4 512 107.5 512 134.6V377.4c0 27-17 51.2-42.5 60.3l-192 68.6c-13.9 5-29.1 5-43.1 0l-192-68.6C17 428.6 0 404.5 0 377.4V134.6c0-27 17-51.2 42.5-60.3l192-68.6zM256 66L82.3 128 256 190l173.7-62L256 66zm32 368.6l160-57.1v-188L288 246.6v188z"/></svg>
+        Interactive
+      </a>
+      <a class="btn" href="#code" aria-label="Jump to code release information">
+        <svg viewBox="0 0 640 512" aria-hidden="true"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zM480 96c-12.5 12.5-12.5 32.8 0 45.3L538.7 200 480 258.7c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l80-80c12.5-12.5 12.5-32.8 0-45.3l-80-80c-12.5-12.5-32.8-12.5-45.3 0zm-320 0c-12.5-12.5-32.8-12.5-45.3 0l-80 80c-12.5 12.5-12.5 32.8 0 45.3l80 80c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L101.3 200 160 141.3c12.5-12.5 12.5-32.8 0-45.3z"/></svg>
+        Code
+      </a>
     </div>
-  </section>
+  </div>
+</header>
 
-  <!-- ============ TEASER ============ -->
-  <div class="teaser">
-    <figure>
-      <!-- assets/teaser.gif (or teaser.mp4) — a short representative reconstruction clip.
-           STRIP metadata; verify no lab-identifying detail in any frame. -->
-      <img src="assets/teaser.gif" alt="Representative floorplan-aware reconstruction under sparse range sensing.">
-      <p class="cap">Floorplan-aware reconstruction under sparse onboard range sensing: a 3D floorplan serves as a structural reference for both global alignment and implicit SDF mapping.</p>
+<section class="stat-wrap">
+  <div class="container">
+    <div class="stat-grid" id="stat-grid">
+      <article class="stat-card" style="--card-accent:#3f6fb6" data-stat="align" tabindex="0">
+        <span class="stat-number">85.19%</span>
+        <span class="stat-label">global-alignment success over 405 held-out runs; 77.53% for AMCL and 62.22% for MCL</span>
+        <span class="stat-hint">Details &rsaquo;</span>
+      </article>
+      <article class="stat-card" style="--card-accent:#3d8b74" data-stat="sdf" tabindex="0">
+        <span class="stat-number">2.79 cm</span>
+        <span class="stat-label">average SDF error with ground-truth poses, compared with 12.65 cm for LGSDF</span>
+        <span class="stat-hint">Details &rsaquo;</span>
+      </article>
+      <article class="stat-card" style="--card-accent:#7456a7" data-stat="chamfer" tabindex="0">
+        <span class="stat-number">7.44 cm</span>
+        <span class="stat-label">average Chamfer distance; 9.87 cm for the closest baseline (iSDF)</span>
+        <span class="stat-hint">Details &rsaquo;</span>
+      </article>
+      <article class="stat-card" style="--card-accent:#bf6d38" data-stat="sensing" tabindex="0">
+        <span class="stat-number">6 beams &middot; 20 Hz</span>
+        <span class="stat-label">Crazyflie-class sparse ranging: four horizontal beams for alignment, all six for mapping</span>
+        <span class="stat-hint">Details &rsaquo;</span>
+      </article>
+    </div>
+    <div class="stat-detail" id="stat-detail" aria-live="polite"></div>
+
+    <div hidden id="stat-align">
+      <div class="stat-detail-inner"><p><strong>Table I:</strong> over three scenes, three sensing heights and seeds 42&ndash;44, FP-AIM has the highest success rate (85.19%) and the lowest failure rate (14.81%), with 9.63% false convergence and 5.19% non-convergence. A trial succeeds when convergence is declared within 1.0 m and 30&deg; of the ground-truth body pose.</p></div>
+    </div>
+    <div hidden id="stat-sdf">
+      <div class="stat-detail-inner"><p><strong>Table II:</strong> FP-AIM_M, which isolates the mapping module with ground-truth world-frame poses, reaches <strong>2.79 cm</strong> average SDF error. The measurement-only baselines, given the same poses and range streams, reach 12.65 cm (LGSDF), 12.79 cm (iSDF) and 23.48 cm (nvblox). The full pipeline with the estimated transform, FP-AIM_F, reaches 3.12 cm.</p></div>
+    </div>
+    <div hidden id="stat-chamfer">
+      <div class="stat-detail-inner"><p>Averaged over Rs_int, Merom_0_int and Ihlen_0_int, FP-AIM_M obtains <strong>7.44 cm</strong> Chamfer distance, with 3.94 cm mesh accuracy and 10.93 cm mesh completion. FP-AIM_F, which uses the estimated local-to-world transform, stays close at 7.76 cm.</p></div>
+    </div>
+    <div hidden id="stat-sensing">
+      <div class="stat-detail-inner"><p>On an offboard GPU server, global alignment takes <strong>29.67 ms per frame (33.7 Hz)</strong> and online mapping takes <strong>55.70 ms per update (18.0 Hz)</strong>, compared with the 20 Hz range stream. The one-time floorplan warm-start and evaluation-only mesh extraction are outside these timings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="teaser">
+  <div class="container">
+    <figure class="reveal">
+      <!-- assets/teaser.gif: a short representative reconstruction clip. -->
+      <div class="media-card"><img src="assets/teaser.gif" alt="Representative floorplan-aware reconstruction under sparse range sensing."></div>
+      <figcaption class="caption">Floorplan-aware reconstruction under sparse onboard range sensing: a 3D floorplan serves as a structural reference for both global alignment and implicit SDF mapping.</figcaption>
     </figure>
   </div>
+</section>
 
-  <hr class="divider">
+<hr class="divider">
 
-  <!-- ============ ABSTRACT ============ -->
-  <section class="section">
-    <div class="section-inner">
-      <h2>Abstract</h2>
-      <div class="abstract">
-        <p>Micro-quadrotors are well-suited for confined indoor environments, but their strict payload constraints often limit onboard perception to sparse range sensing and onboard odometry. Sparse range returns provide limited geometric evidence, making structural consistency difficult to maintain from onboard measurements alone. Architectural floorplans provide global structure, but using them for mapping requires aligning the local odometry frame to the floorplan and adapting to observed local deviations from the planned structure.</p>
-        <p> We present FP-AIM, a floorplan-aware framework that uses a 3D floorplan as a shared structural reference for sparse-range local-to-world alignment and continual implicit SDF mapping. The alignment stage estimates the local-to-world transform using a particle filter over a 2D floorplan SDF, combining sparse-beam likelihoods with alignment validation and recovery. The mapping stage warm-starts an SDF field from a floorplan-derived 3D SDF and updates it online with conflict-aware supervision, preserving floorplan-consistent structure while incorporating locally observed geometry absent from the floorplan.</p>
-        <p>Experiments demonstrate improved alignment reliability and reconstruction quality in simulation, while a qualitative real-world deployment shows coherent reconstruction under sparse range sensing.</p>
-        <p class="keywords"><b>Index Terms —</b> Micro-quadrotor, Sparse Range Sensing, Floorplan, Global Alignment, Implicit Mapping</p>
-      </div>
+<section class="section" id="abstract">
+  <div class="container">
+    <h2 class="section-title">Abstract</h2>
+    <div class="abstract-text narrow reveal">
+      <p>Micro-quadrotors are well suited for 3D mapping in confined indoor environments, but their strict payload constraints often limit onboard perception to sparse range sensing and lightweight local odometry. Sparse range measurements alone provide limited geometric evidence for structurally consistent reconstruction. Architectural floorplans can supplement these observations with global structural information. However, exploiting this information for online mapping requires aligning the local odometry frame to the floorplan and incorporating scene geometry absent from it.</p>
+      <p>We propose <strong>FP-AIM</strong>, a two-stage framework that uses a 3D floorplan as a shared structural reference for global alignment and continual implicit mapping. The first stage estimates the local-to-world transform using a particle filter and a 2D floorplan-derived signed distance field (SDF), with candidate verification over subsequent motion to reduce false convergence. The second stage initializes a continuous 3D SDF from the floorplan and refines it online through conflict-aware hybrid supervision, preserving floorplan-consistent structure while incorporating measurement-supported local geometry.</p>
+      <p>In simulation, FP-AIM achieves an 85.19% global alignment success rate using four horizontal beams and improves reconstruction quality over measurement-only mapping baselines. Four real-world sequences, one using onboard Flow-deck-aided odometry and three using ARKit odometry, qualitatively demonstrate the reconstruction of room-scale structures and observed local geometry.</p>
+      <p class="keywords"><strong>Index Terms &mdash;</strong> Micro-quadrotor, Sparse Range Sensing, Floorplan, Global Alignment, Implicit Mapping</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <hr class="divider">
+<hr class="divider">
 
-  <!-- ============ VIDEO ============ -->
-  <section class="section" id="video">
-    <div class="section-inner">
-      <h2>Supplementary Video</h2>
-      <figure>
-        <!-- Unlisted YouTube on a THROWAWAY channel (no real name/handle, no other videos), via nocookie.
-             Replace VIDEO_ID with your unlisted video's ID (the part after watch?v= or youtu.be/). -->
-        <div class="video-embed">
-          <iframe width="560" height="315" src="https://www.youtube.com/embed/dGV3IJG0hUM?si=9az3P-KGKOg-atPZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<section class="section" id="contributions">
+  <div class="container">
+    <h2 class="section-title">Contributions</h2>
+    <p class="section-lead">Two problems follow from using a floorplan under extreme sensing sparsity: the floorplan frame is independent of the robot's local odometry frame, and the floorplan never matches the scene exactly. FP-AIM addresses both with one structural reference.</p>
+    <div class="card-grid">
+      <article class="info-card" style="--card-accent:#3f6fb6">
+        <div class="info-index">01</div>
+        <h3>One floorplan, two stages</h3>
+        <p>Global alignment and implicit SDF mapping are integrated for sparse-ranging micro-quadrotors, with a 3D floorplan as the shared structural reference.</p>
+      </article>
+      <article class="info-card" style="--card-accent:#3d8b74">
+        <div class="info-index">02</div>
+        <h3>Verify, then estimate the transform</h3>
+        <p>The alignment module retains a candidate pose correspondence and estimates the local-to-world transform after verification over subsequent motion, enabling reliable global alignment from sparse range sensing.</p>
+      </article>
+      <article class="info-card" style="--card-accent:#7456a7">
+        <div class="info-index">03</div>
+        <h3>Conflict-aware hybrid supervision</h3>
+        <p>Floorplan-derived global structure and measurement-supported local geometry are reconciled in a single implicit SDF map.</p>
+      </article>
+      <article class="info-card" style="--card-accent:#bf6d38">
+        <div class="info-index">04</div>
+        <h3>Simulation and four real sequences</h3>
+        <p>Evaluated in simulation and demonstrated qualitatively on four real-world sequences, one using onboard odometry and three using ARKit odometry.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="method">
+  <div class="container">
+    <h2 class="section-title">Method</h2>
+    <p class="section-lead">Given local odometry, sparse range observations, and a 3D floorplan, FP-AIM first estimates the local-to-world transform <strong><sup>W</sup>T<sub>L</sub></strong> and then reconstructs an implicit SDF map in the floorplan-aligned world frame.</p>
+
+    <div class="flow" id="flow">
+      <div class="flow-node active" data-stage="0" tabindex="0"><div class="n">STAGE 1 &middot; ALIGN</div><div class="label">Particle propagation</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-node" data-stage="1" tabindex="0"><div class="n">STAGE 1 &middot; ALIGN</div><div class="label">Sparse-beam update</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-node" data-stage="2" tabindex="0"><div class="n">STAGE 1 &middot; ALIGN</div><div class="label">Validation and recovery</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-node" data-stage="3" tabindex="0"><div class="n">STAGE 2 &middot; MAP</div><div class="label">Floorplan warm-start</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-node" data-stage="4" tabindex="0"><div class="n">STAGE 2 &middot; MAP</div><div class="label">Online anchor update</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-node" data-stage="5" tabindex="0"><div class="n">STAGE 2 &middot; MAP</div><div class="label">Conflict-aware supervision</div></div>
+    </div>
+
+    <div class="flow-detail" id="flow-detail"></div>
+    <div hidden id="flow-stage-0"><h3>Particle propagation</h3><p>With gravity-aligned local and world frames and a fixed sensing height, each particle is a 3-DoF world-frame pose hypothesis: horizontal position and yaw. Particles are propagated by planar body-frame motion increments computed from consecutive local odometry poses, with translational and yaw process noise.</p></div>
+    <div hidden id="flow-stage-1"><h3>Sparse-beam measurement update</h3><p>For each horizontal beam, the range predicted from a particle is obtained by SDF-based raycasting on the horizontal floorplan SDF slice at the sensing height. Particle weights use a Gaussian residual likelihood over valid finite-return beams; particles outside the floorplan-valid support are suppressed.</p></div>
+    <div hidden id="flow-stage-2"><h3>Lifecycle validation and recovery</h3><p>Beam support, particle-set cohesion and posterior uniqueness are evaluated with strict and loose thresholds. A strict condition selects the maximum-weight particle as a candidate; the candidate must stay supported over additional motion (0.15 m or 30&deg;) before the transform is computed from its retained pose correspondence. Persistently unsupported tracking (0.3 m or 100&deg;) triggers global reinitialization over floorplan-valid free space.</p></div>
+    <div hidden id="flow-stage-3"><h3>Floorplan-guided initialization</h3><p>Offline, a floorplan-derived 3D SDF is computed on the same regular grid as the mapping anchors, from the signed distance between each anchor and the 3D floorplan mesh. The MLP is regressed once to these values, giving a coherent structural initialization before any online measurement is accumulated.</p></div>
+    <div hidden id="flow-stage-4"><h3>Measurement-driven online update</h3><p>All valid beams, including the two vertical ones, are processed in the world frame. Anchors intersected by a beam are found by Amanatides&ndash;Woo grid traversal; anchors before the endpoint receive positive targets and anchors within the truncation band beyond it receive negative targets. Targets and gradients are integrated with the weighted accumulation rule of LGSDF.</p></div>
+    <div hidden id="flow-stage-5"><h3>Conflict-aware hybrid supervision</h3><p>Each anchor keeps both a floorplan-derived and an observation-accumulated SDF value. Unseen floorplan-informative anchors, and seen anchors near the floorplan structure that do not conflict with it, are supervised by the floorplan value. Measurement-supported conflicts, where the observation is closer than the floorplan-derived field by more than a margin, and all other seen anchors are supervised by the observation, with a higher loss weight on conflicts.</p></div>
+
+    <figure class="method-figure reveal">
+      <!-- assets/method_overview.png: Fig. 2 of the paper. -->
+      <div class="media-card"><img src="assets/method_overview.png" alt="Two-stage FP-AIM pipeline: Stage 1 global alignment with a particle filter and a validation and recovery lifecycle, Stage 2 implicit mapping with floorplan-guided initialization and conflict-aware hybrid supervision." loading="lazy"></div>
+      <figcaption class="caption"><strong>Overview of FP-AIM.</strong> Stage 1 estimates the local-to-world transform using a particle filter with odometry-driven propagation, sparse-beam likelihoods based on a 2D floorplan SDF, and a validation and recovery lifecycle. The lifecycle verifies candidate poses over subsequent motion and enables recovery from persistent tracking invalidity. Stage 2 warm-starts a neural SDF from the floorplan-derived 3D SDF, updates anchor states with aligned sparse range observations, and refines the map through conflict-aware hybrid supervision by selecting between floorplan-derived and observation-accumulated SDF targets.</figcaption>
+    </figure>
+
+    <div class="method-note reveal">
+      <div><b>Two views of the same floorplan</b><span>A 2D SDF slice at the sensing height supports sparse-beam localization; a 3D SDF on the anchor grid provides structural supervision for reconstruction. The 3D values stay fixed during online mapping.</span></div>
+      <div><b>Verify before committing</b><span>Posterior concentration at one time step does not guarantee a correct match. The transform is computed from the candidate's retained correspondence, not from the final verification frame, which avoids perturbation by particle drift.</span></div>
+      <div><b>Measurements override on conflict</b><span>Objects absent from the floorplan produce returns closer than the floorplan-derived field. Those anchors switch to observation targets, so local deviations are kept while the room-scale structure is preserved.</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="explorer">
+  <div class="container">
+    <h2 class="section-title">Interactive Reconstruction</h2>
+    <p class="section-lead">Drag the mesh to rotate it. Move the slider to sweep a cutting plane through the scene: the mesh opens at the plane and the SDF slices on the right follow it.</p>
+
+    <!-- Data: assets/viewer/scenes.json plus one .glb mesh and one SDF mosaic .png per scene and method.
+         Generate them with tools/export_viewer_assets.py. Meshes must contain geometry only (no creator metadata). -->
+    <div class="explorer reveal" id="explorer-app" data-assets="assets/viewer/">
+      <div class="ex-bar">
+        <div class="ex-group" id="ex-scene-group"><span class="ex-label">Scene</span><div class="chips" id="ex-scenes" role="radiogroup" aria-label="Scene"></div></div>
+        <div class="ex-group"><span class="ex-label">Method</span><div class="chips" id="ex-methods" role="radiogroup" aria-label="Method"></div></div>
+      </div>
+      <p class="ex-placeholder" id="ex-placeholder" hidden>Synthetic placeholder geometry. This is neither the actual scene nor a result from the paper; the reconstructions from the evaluation will replace it.</p>
+
+      <div class="ex-grid">
+        <div class="ex-view">
+          <div id="ex-canvas"></div>
+          <span class="ex-tag" id="ex-mesh-label">Mesh</span>
+          <div class="ex-tools">
+            <button class="ex-tool" id="ex-rotate" type="button" aria-pressed="false">Auto-rotate</button>
+            <button class="ex-tool" id="ex-reset" type="button">Reset view</button>
+          </div>
+          <div class="ex-status" id="ex-status" role="status">Loading&hellip;</div>
+          <p class="ex-hint">Drag to rotate &middot; right-drag to pan &middot; click, then scroll to zoom</p>
         </div>
-        <figcaption>High-resolution version of the submitted supplementary video.</figcaption>
-      </figure>
+
+        <div class="ex-slices">
+          <figure class="ex-slice">
+            <figcaption><span class="kind">SDF slice</span><span id="ex-a-label"></span><span class="ex-read"><b id="ex-a-read"></b><span id="ex-a-axes"></span></span></figcaption>
+            <div class="ex-slice-box"><canvas id="ex-a" aria-label="SDF slice of the selected method at the cutting plane"></canvas></div>
+          </figure>
+          <figure class="ex-slice" id="ex-panel-b">
+            <figcaption><label class="kind" for="ex-compare">Compare with</label><select id="ex-compare"></select><span class="ex-read"><b id="ex-b-read"></b><span id="ex-b-axes"></span></span></figcaption>
+            <div class="ex-slice-box"><canvas id="ex-b" aria-label="SDF slice of the comparison method at the cutting plane"></canvas></div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="ex-controls">
+        <div class="seg" role="radiogroup" aria-label="Slice axis">
+          <button type="button" role="radio" data-axis="2" aria-checked="true">Z</button>
+          <button type="button" role="radio" data-axis="0" aria-checked="false">X</button>
+          <button type="button" role="radio" data-axis="1" aria-checked="false">Y</button>
+        </div>
+        <div class="ex-slider">
+          <span id="ex-lo">Bottom</span>
+          <input type="range" id="ex-pos" min="0" max="1000" value="380" aria-label="Cutting plane position">
+          <span id="ex-hi">Top</span>
+        </div>
+        <output class="ex-pos" id="ex-pos-read" for="ex-pos"></output>
+        <label class="ex-check"><input type="checkbox" id="ex-cut" checked> Cut mesh at plane</label>
+        <label class="ex-check"><input type="checkbox" id="ex-tint" checked> SDF on plane</label>
+      </div>
+
+      <div class="ex-legend">
+        <span>Signed distance [m]</span>
+        <div class="ex-cbar"><canvas id="ex-cbar" aria-hidden="true"></canvas><span id="ex-cmin"></span><span id="ex-czero">0</span><span id="ex-cmax"></span></div>
+        <span class="ex-key"><i style="background:#fff"></i>surface (zero level)</span>
+        <span class="ex-key"><i style="background:#babec5"></i>unknown</span>
+      </div>
+      <noscript><p class="mini-note">The interactive view needs JavaScript. The static comparison is shown in the Mapping section below.</p></noscript>
     </div>
-  </section>
+  </div>
+</section>
 
-  <hr class="divider">
+<hr class="divider">
 
-  <!-- ============ METHOD ============ -->
-  <section class="section">
-    <div class="section-inner">
-      <h2>Method Overview</h2>
-      <figure>
-        <!-- assets/method_overview.png — Fig. 2 pipeline (high resolution). -->
-        <img src="assets/method_overview.png" alt="Two-stage floorplan-aware framework: Stage 1 global alignment and Stage 2 implicit mapping.">
-        <figcaption><b>Overview of FP-AIM.</b> Stage 1 estimates the local-to-world transform from sparse range observations, local odometry increments, and a 2D floorplan SDF. Stage 2 uses the estimated transform to warm-start an implicit SDF from a floorplan-derived 3D SDF and refines it online with sparse measurements and conflict-aware supervision.</figcaption>
-      </figure>
+<section class="section" id="alignment">
+  <div class="container">
+    <h2 class="section-title">Global Alignment From Four Horizontal Beams</h2>
+    <p class="section-lead">All particle-filter variants share the same floorplan SDF, odometry, range observations, particle budget, sensing horizon and likelihood form. The baselines declare convergence when the candidate-selection condition is satisfied; FP-AIM uses that condition only to select a candidate and declares convergence after verifying it over subsequent motion.</p>
+
+    <div class="protocol-strip reveal">
+      <div class="protocol-item"><strong>3 scenes</strong><span>OmniGibson: Rs_int, Merom_0_int, Ihlen_0_int</span></div>
+      <div class="protocol-item"><strong>3 heights</strong><span>sensing at about 0.3, 0.5 and 1.0 m</span></div>
+      <div class="protocol-item"><strong>405 runs</strong><span>held-out test runs per method, seeds 42&ndash;44</span></div>
+      <div class="protocol-item"><strong>10,000</strong><span>maximum particle budget, 4.0 m sensing horizon</span></div>
     </div>
-  </section>
 
-  <hr class="divider">
-
-  <!-- ============ REAL-WORLD ============ -->
-  <section class="section">
-    <div class="section-inner">
-      <h2>Real-World Experiment</h2>
-      <figure>
-        <!-- assets/realworld_m09.png — Fig. 1 real-world M09 (high resolution). -->
-        <img src="assets/realworld_m09.png" alt="Qualitative real-world reconstruction in the M09 scene using a Crazyflie with Flow-deck odometry and sparse Multi-ranger measurements.">
-        <figcaption><b>Qualitative results in the real-world M09 scene.</b> Using a Crazyflie equipped with Flow-deck local odometry and sparse Multi-ranger measurements, FP-AIM establishes a consistent floorplan-aligned frame and reconstructs coherent room-scale geometry, while LGSDF exhibits fragmented surfaces and local deformation under sparse range sensing.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- ============ QUALITATIVE ============ -->
-  <section class="section">
-    <div class="section-inner">
-      <h2>Qualitative Reconstruction Results</h2>
-      <figure>
-        <!-- assets/qualitative_sim.png — Fig. 4 simulation comparison (high resolution). -->
-        <img src="assets/qualitative_sim.png" alt="Qualitative 3D reconstruction comparison on Rs_int, Merom_0_int, and Ihlen_0_int across baselines and the proposed method.">
-        <figcaption><b>Qualitative reconstruction comparison on Rs_int, Merom_0_int, and Ihlen_0_int.</b> Red boxes mark sparsely observed wall, ceiling, and object-adjacent regions. FP-AIM preserves room-scale structural consistency and measurement-supported local deviations.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- ============ CODE ============ -->
-  <section class="section" id="code">
-    <div class="section-inner">
-      <h2>Code</h2>
-      <div class="code-note">
-        <p>The source code will be released publicly upon acceptance. The repository link will be added here in the camera-ready version.</p>
+    <div class="chart-wrap reveal">
+      <div class="chart-head"><span class="chart-title">Outcome of each trial, % of test runs</span></div>
+      <div class="outcome" role="img" aria-label="FP-AIM: 85.19% success, 9.63% false convergence, 5.19% non-convergence. AMCL: 77.53%, 15.56%, 6.91%. MCL: 62.22%, 23.95%, 13.83%.">
+        <span class="outcome-name">FP-AIM</span>
+        <div class="outcome-bar"><span class="seg-ok" style="flex:85.19">85.19</span><span class="seg-false sm" style="flex:9.63">9.63</span><span class="seg-none sm" style="flex:5.19">5.19</span></div>
+        <span class="outcome-name">AMCL</span>
+        <div class="outcome-bar"><span class="seg-ok" style="flex:77.53">77.53</span><span class="seg-false" style="flex:15.56">15.56</span><span class="seg-none sm" style="flex:6.91">6.91</span></div>
+        <span class="outcome-name">MCL</span>
+        <div class="outcome-bar"><span class="seg-ok" style="flex:62.22">62.22</span><span class="seg-false" style="flex:23.95">23.95</span><span class="seg-none" style="flex:13.83">13.83</span></div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch" style="background:#3d8b74"></i>Success</span>
+        <span><i class="swatch" style="background:#bf6d38"></i>False convergence</span>
+        <span><i class="swatch" style="background:#8b929b"></i>Non-convergence</span>
       </div>
     </div>
-  </section>
 
-  <hr class="divider">
-
-  <!-- ============ BIBTEX ============ -->
-  <section class="section">
-    <div class="section-inner">
-      <h2>BibTeX</h2>
-      <pre>% Citation withheld during double-anonymous review.
-% The BibTeX entry will be added in the camera-ready version.</pre>
+    <div class="table-scroll reveal">
+      <table aria-label="Quantitative results for global alignment">
+        <thead><tr><th>Method</th><th>Success (%) &uarr;</th><th>False conv. (%) &darr;</th><th>Non-conv. (%) &darr;</th><th>Failure (%) &darr;</th><th>Conv. frames &darr;</th><th>Trans. err. (m) &darr;</th><th>Rot. err. (deg) &darr;</th></tr></thead>
+        <tbody>
+          <tr><td>AMCL</td><td class="second">77.53 <span class="pm">&plusmn; 0.86</span></td><td class="second">15.56 <span class="pm">&plusmn; 0.74</span></td><td class="second">6.91 <span class="pm">&plusmn; 1.13</span></td><td class="second">22.47 <span class="pm">&plusmn; 0.86</span></td><td>237.24 <span class="pm">&plusmn; 10.30</span></td><td>0.0682 <span class="pm">&plusmn; 0.0046</span></td><td class="second">2.2027 <span class="pm">&plusmn; 0.1458</span></td></tr>
+          <tr><td>MCL</td><td>62.22 <span class="pm">&plusmn; 0.74</span></td><td>23.95 <span class="pm">&plusmn; 2.60</span></td><td>13.83 <span class="pm">&plusmn; 3.08</span></td><td>37.78 <span class="pm">&plusmn; 0.74</span></td><td class="best">139.37 <span class="pm">&plusmn; 21.93</span></td><td class="best">0.0662 <span class="pm">&plusmn; 0.0055</span></td><td>2.2244 <span class="pm">&plusmn; 0.0500</span></td></tr>
+          <tr><td><strong>FP-AIM</strong></td><td class="ours best">85.19 <span class="pm">&plusmn; 1.28</span></td><td class="ours best">9.63 <span class="pm">&plusmn; 0.74</span></td><td class="ours best">5.19 <span class="pm">&plusmn; 1.48</span></td><td class="ours best">14.81 <span class="pm">&plusmn; 1.28</span></td><td class="ours second">174.48 <span class="pm">&plusmn; 22.85</span></td><td class="ours">0.0682 <span class="pm">&plusmn; 0.0067</span></td><td class="ours best">1.7602 <span class="pm">&plusmn; 0.1498</span></td></tr>
+        </tbody>
+      </table>
     </div>
-  </section>
+    <p class="table-note">Mean &plusmn; standard deviation across seeds. Best in bold, second-best underlined. Convergence frames and pose errors are measured at the convergence declaration; MCL declares convergence in fewer frames among successful trials but has the highest false-convergence and non-convergence rates.</p>
 
-  <!-- ============ FOOTER ============ -->
-  <footer>
-    <p>Anonymous submission. All author- and institution-identifying information has been removed for double-anonymous review.</p>
-    <p>This page uses the project page template by <a href="https://nerfies.github.io/">Nerfies</a>.</p>
-  </footer>
+    <figure class="fig-narrow reveal">
+      <!-- assets/alignment_lifecycle.png: Fig. 3 of the paper. -->
+      <div class="media-card"><img src="assets/alignment_lifecycle.png" alt="Timeline of one global-alignment run with four particle snapshots: incorrect initial hypothesis, recovery by global reinitialization, candidate selection, and verification." loading="lazy"></div>
+      <figcaption class="caption"><strong>Representative alignment lifecycle on Merom_0_int at a sensing height of about 0.3 m.</strong> The timeline and particle snapshots show (A) an incorrect initial hypothesis, (B) recovery by global reinitialization, (C) candidate selection, and (D) successful verification. The transform is estimated from the retained candidate pose (C), and pose errors are measured against the corresponding ground-truth poses.</figcaption>
+    </figure>
+  </div>
+</section>
 
+<hr class="divider">
+
+<section class="section" id="mapping">
+  <div class="container">
+    <h2 class="section-title">Reconstruction From Six Range Beams</h2>
+    <p class="section-lead">The baselines are measurement-only SDF mappers adapted to six-beam range input and evaluated with ground-truth world-frame poses. FP-AIM_M uses the same poses and range streams, isolating reconstruction from alignment and odometry errors; FP-AIM_F is the integrated pipeline using the estimated local-to-world transform.</p>
+
+    <div class="chart-wrap reveal">
+      <div class="chart-head">
+        <span class="chart-title" id="map-chart-title"></span>
+        <div class="chips" id="metric-chips" role="radiogroup" aria-label="Metric"></div>
+      </div>
+      <canvas id="map-chart" aria-label="Reconstruction error by scene and method"></canvas>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch" style="background:#9aa0a8"></i>nvblox</span>
+        <span><i class="swatch" style="background:#7456a7"></i>iSDF</span>
+        <span><i class="swatch" style="background:#3f6fb6"></i>LGSDF</span>
+        <span><i class="swatch" style="background:#3d8b74"></i>FP-AIM_M</span>
+        <span><i class="swatch" style="background:#8fc4ae"></i>FP-AIM_F</span>
+      </div>
+    </div>
+
+    <div class="table-scroll reveal">
+      <table aria-label="Quantitative 3D reconstruction results" id="map-table">
+        <thead><tr><th>Scene</th><th>nvblox</th><th>iSDF</th><th>LGSDF</th><th>FP-AIM_M</th><th>FP-AIM_F</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-note">Values in cm, lower is better, averaged over three seeds. Best in bold, second-best underlined. SDF error is evaluated at 10<sup>6</sup> query points shared by all methods, with zero assigned to unknown nvblox ESDF queries. Meshes are extracted from the implicit SDF maps on a regular 256<sup>3</sup> grid; for nvblox, the mesh comes from its TSDF map.</p>
+
+    <figure style="margin-top:2rem" class="reveal">
+      <!-- assets/qualitative_sim.png: Fig. 4 of the paper. -->
+      <div class="media-card"><img src="assets/qualitative_sim.png" alt="SDF slices, meshes and close-ups for nvblox, LGSDF, FP-AIM_M, FP-AIM_F and ground truth on Rs_int, Merom_0_int and Ihlen_0_int." loading="lazy"></div>
+      <figcaption class="caption"><strong>Qualitative reconstruction comparison across three simulated scenes.</strong> For each method: SDF slices, meshes, and close-ups of the boxed regions. Both FP-AIM variants preserve room-scale structures while incorporating measurement-supported local geometry.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="ablations">
+  <div class="container">
+    <h2 class="section-title">What Each Component Contributes</h2>
+    <p class="section-lead">An ablation of the alignment lifecycle, and a controlled mapping comparison that separates the information supplied by the floorplan from the mechanism used to retain it during mapping.</p>
+
+    <div class="two-col">
+      <div class="callout reveal">
+        <h3>Alignment lifecycle</h3>
+        <p>Candidate verification reduces false convergence from 16.79% to 9.63% and increases success from 82.72% to 85.19%, despite increased non-convergence. Without global reinitialization, an established recovery mechanism, success falls to 55.56%.</p>
+        <div class="table-scroll compact-table">
+          <table aria-label="Ablation of the alignment lifecycle">
+            <thead><tr><th>Variant</th><th>Succ. &uarr;</th><th>False conv. &darr;</th><th>Non-conv. &darr;</th><th>Failure &darr;</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Full</strong></td><td class="ours best">85.19</td><td class="ours best">9.63</td><td class="ours">5.19</td><td class="ours best">14.81</td></tr>
+              <tr><td>w/o Recovery</td><td>55.56</td><td>21.73</td><td>22.72</td><td>44.44</td></tr>
+              <tr><td>w/o Cand. verification</td><td>82.72</td><td>16.79</td><td class="best">0.49</td><td>17.28</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mini-note">Mean across seeds, in % of test runs; best in bold. Verification reduces premature acceptance of incorrect pose hypotheses.</p>
+      </div>
+
+      <div class="callout reveal">
+        <h3>Controlled mapping comparison</h3>
+        <p>All configurations use ground-truth poses and every frame for optimization. SDF error is split into anchors that valid range beams intersect (observed) and those they do not (unobserved).</p>
+        <div class="table-scroll compact-table">
+          <table aria-label="Controlled mapping comparison averaged over three scenes and three seeds">
+            <thead><tr><th>Method</th><th>Obs. SDF &darr;</th><th>Unobs. SDF &darr;</th><th>All SDF &darr;</th><th>Chamfer &darr;</th></tr></thead>
+            <tbody>
+              <tr><td>Raw floorplan (ref.)</td><td>8.58</td><td>2.98</td><td>3.27</td><td>8.64</td></tr>
+              <tr><td>LGSDF</td><td>5.32</td><td>13.39</td><td>12.98</td><td>10.09</td></tr>
+              <tr><td>LGSDF + FP init.</td><td>5.47</td><td>13.59</td><td>13.18</td><td>10.35</td></tr>
+              <tr><td>FP-AIM (FP-only)</td><td>11.57</td><td>6.45</td><td>6.71</td><td>8.68</td></tr>
+              <tr><td>FP-AIM w/o CHS</td><td>5.76</td><td>13.97</td><td>13.56</td><td>10.24</td></tr>
+              <tr><td>FP-AIM w/o FP init.</td><td class="best">4.88</td><td>2.70</td><td>2.81</td><td>7.48</td></tr>
+              <tr><td><strong>Full FP-AIM</strong></td><td class="ours">4.96</td><td class="ours best">2.64</td><td class="ours best">2.76</td><td class="ours best">7.41</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mini-note">In cm, averaged over three scenes and three seeds; best in bold. CHS: conflict-aware hybrid supervision. The raw floorplan-derived SDF is evaluated without optimization. Floorplan initialization alone gives little improvement over LGSDF, whereas removing CHS raises the unobserved-region SDF error from 2.64 to 13.97 cm: the floorplan-derived constraints have to be retained during online refinement.</p>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:1.4rem">
+      <h3>Runtime</h3>
+      <p>Timings of the online modules on an offboard server with an AMD Threadripper 7960X CPU, 128 GB RAM and an NVIDIA RTX 4090 GPU. The range stream runs at 20 Hz.</p>
+      <div class="runtime-grid">
+        <div class="runtime-item"><strong>29.67 ms</strong><span>global alignment per frame</span></div>
+        <div class="runtime-item"><strong>33.7 Hz</strong><span>alignment rate</span></div>
+        <div class="runtime-item"><strong>55.70 ms</strong><span>online mapping per update</span></div>
+        <div class="runtime-item"><strong>18.0 Hz</strong><span>mapping rate</span></div>
+      </div>
+      <p class="mini-note">These timings exclude the floorplan warm-start and evaluation-only mesh extraction.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="drift">
+  <div class="container">
+    <h2 class="section-title">Sensitivity to Odometry Drift</h2>
+    <p class="section-lead">FP-AIM estimates the local-to-world transform once and holds it fixed during mapping, so local-odometry drift that accumulates afterwards is not corrected. Three controlled diagnostics, D1 to D3, measure what that drift does to each stage and to the full pipeline. The paper summarizes D3; the complete results below come from the review response.</p>
+
+    <div class="protocol-strip reveal">
+      <div class="protocol-item"><strong>10 Hz</strong><span>Gaussian noise on every 0.1-s forward, left and yaw increment, then accumulated</span></div>
+      <div class="protocol-item"><strong>Low</strong><span>0.25 cm per horizontal axis, 0.05&deg; yaw per increment</span></div>
+      <div class="protocol-item"><strong>Medium</strong><span>0.50 cm per horizontal axis, 0.10&deg; yaw per increment</span></div>
+      <div class="protocol-item"><strong>High</strong><span>1.00 cm per horizontal axis, 0.20&deg; yaw per increment</span></div>
+    </div>
+    <p class="table-note" style="text-align:center;margin:-.6rem 0 1.6rem">Within each scene and episode, the three levels use the same noise samples scaled by one, two and four, which isolates the effect of perturbation magnitude.</p>
+
+    <div class="card-grid three">
+      <article class="info-card" style="--card-accent:#3f6fb6">
+        <div class="info-index">D1</div>
+        <h3>Stage 1 alignment only</h3>
+        <p>Drift is applied during global alignment. Over 18 runs per level and two noise realizations, the success rate stays between 83.3% and 94.4%, with no consistent monotonic trend in success or alignment error.</p>
+      </article>
+      <article class="info-card" style="--card-accent:#7456a7">
+        <div class="info-index">D2</div>
+        <h3>Stage 2 mapping only</h3>
+        <p>Stage 1 is bypassed and the accumulated pose error is applied to nominally world-aligned mapping poses. From clean to high drift, SDF error rises from 2.83 to 6.99 cm and Chamfer distance from 7.41 to 11.34 cm.</p>
+      </article>
+      <article class="info-card" style="--card-accent:#bf6d38">
+        <div class="info-index">D3</div>
+        <h3>Full pipeline, fixed transform</h3>
+        <p>Stage 1 runs under each drift level, and its transform is then held fixed while the local poses keep drifting during mapping. All 12 runs reach verified convergence, yet SDF error rises from 3.13 to 7.78 cm.</p>
+      </article>
+    </div>
+
+    <h3 class="sub-title">D3: the full two-stage pipeline with a fixed transform</h3>
+    <p class="section-lead" style="margin-bottom:1.4rem">All 12 runs (3 scenes &times; 4 drift levels) achieve verified Stage 1 convergence and produce maps. The clean D3 condition already contains the residual error of the estimated transform, whereas clean D2 uses the nominal world-aligned trajectory. From the clean to the high-drift condition, the mean horizontal trajectory RMSE of the mapping input grows from 0.074 to 1.339 m, SDF error from 3.13 to 7.78 cm, and Chamfer distance from 7.83 to 11.93 cm.</p>
+
+    <div class="chart-wrap reveal">
+      <div class="chart-head">
+        <span class="chart-title" id="drift-chart-title"></span>
+        <div class="chips" id="drift-chips" role="radiogroup" aria-label="Drift metric"></div>
+      </div>
+      <canvas id="drift-chart" aria-label="Mapping error against injected drift level for D2 and D3"></canvas>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch" style="background:#7456a7"></i>D2 &middot; mapping only</span>
+        <span><i class="swatch" style="background:#bf6d38"></i>D3 &middot; full pipeline, fixed transform</span>
+      </div>
+    </div>
+
+    <div class="table-scroll reveal">
+      <table aria-label="D2 and D3 drift diagnostics averaged over three scenes">
+        <thead><tr><th>Test</th><th>Level</th><th>XY RMSE (m)</th><th>Final XY (m)</th><th>Final yaw (&deg;)</th><th>SDF (cm)</th><th>Accuracy (cm)</th><th>Completion (cm)</th><th>Chamfer (cm)</th><th>Alignment</th></tr></thead>
+        <tbody>
+          <tr><td>D2</td><td>Clean</td><td>0.000</td><td>0.000</td><td>0.000</td><td>2.83</td><td>3.90</td><td>10.92</td><td>7.41</td><td>&ndash;</td></tr>
+          <tr><td>D2</td><td>Low</td><td>0.195</td><td>0.386</td><td>4.072</td><td>3.43</td><td>5.61</td><td>11.28</td><td>8.44</td><td>&ndash;</td></tr>
+          <tr><td>D2</td><td>Medium</td><td>0.387</td><td>0.773</td><td>8.143</td><td>4.64</td><td>7.73</td><td>11.49</td><td>9.61</td><td>&ndash;</td></tr>
+          <tr><td>D2</td><td>High</td><td>0.767</td><td>1.543</td><td>16.286</td><td>6.99</td><td>10.90</td><td>11.78</td><td>11.34</td><td>&ndash;</td></tr>
+          <tr class="sep"><td>D3</td><td>Clean</td><td>0.074</td><td>0.055</td><td>0.448</td><td>3.13</td><td>4.51</td><td>11.16</td><td>7.83</td><td>3/3</td></tr>
+          <tr><td>D3</td><td>Low</td><td>0.312</td><td>0.522</td><td>3.185</td><td>4.25</td><td>6.73</td><td>11.34</td><td>9.04</td><td>3/3</td></tr>
+          <tr><td>D3</td><td>Medium</td><td>0.637</td><td>1.024</td><td>5.511</td><td>5.69</td><td>9.05</td><td>11.63</td><td>10.34</td><td>3/3</td></tr>
+          <tr><td>D3</td><td>High</td><td>1.339</td><td>2.105</td><td>10.632</td><td>7.78</td><td>12.18</td><td>11.68</td><td>11.93</td><td>3/3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Averaged over the three scenes. For D2 the trajectory columns give the injected drift relative to the nominal trajectory; for D3 they give the actual Stage 2 mapping input relative to ground truth. Alignment: scenes with verified Stage 1 convergence.</p>
+
+    <figure class="fig-mid reveal">
+      <div class="media-card"><img src="assets/drift_trajectories.png" alt="Top-view trajectories for Rs_int, Merom_0_int and Ihlen_0_int: ground truth against the low-drift mapping input (top row) and the high-drift mapping input (bottom row)." loading="lazy"></div>
+      <figcaption class="caption"><strong>Drift accumulating in the Stage 2 mapping input when the Stage 1 transform stays fixed.</strong> Top row: ground-truth trajectory against the low-drift mapping input. Bottom row: against the high-drift input. Each mapping-input trajectory is obtained by applying the run-specific, fixed local-to-world transform to the subsequent drifting local poses. The medium level is omitted for clarity.</figcaption>
+    </figure>
+
+    <figure class="fig-mid reveal">
+      <div class="media-card"><img src="assets/drift_d3_reconstructions.png" alt="D3 reconstructions of Merom_0_int, Rs_int and Ihlen_0_int at the clean, low, medium and high drift levels." loading="lazy"></div>
+      <figcaption class="caption"><strong>D3 reconstructions across the four drift levels.</strong> The clean condition retains a coherent scene structure. As odometry drift increases, the reconstructions show progressively greater spatial distortion and duplicated or displaced surfaces, because the fixed local-to-world transform does not compensate for subsequent drift in the Stage 2 mapping poses.</figcaption>
+    </figure>
+
+    <div class="callout reveal" style="margin-top:2rem">
+      <h3>D1: alignment under drift</h3>
+      <p>A possible explanation for the absence of a monotonic trend is that particle weighting and resampling concentrate the belief on hypotheses consistent with the range observations, while recovery renews hypothesis exploration and candidate verification suppresses premature acceptance. Alignment errors are averaged over successful runs only, so changes in the successful subset also contribute.</p>
+      <div class="table-scroll compact-table">
+        <table aria-label="D1 Stage 1 alignment-only drift stress test">
+          <thead><tr><th>Seed</th><th>Level</th><th>Runs</th><th>Success</th><th>False conv.</th><th>Non-conv.</th><th>XY error (cm)</th><th>Yaw error (&deg;)</th></tr></thead>
+          <tbody>
+            <tr><td>2026</td><td>Clean</td><td>18</td><td>94.4%</td><td>1</td><td>0</td><td>4.49</td><td>2.032</td></tr>
+            <tr><td>2026</td><td>Low</td><td>18</td><td>94.4%</td><td>1</td><td>0</td><td>6.86</td><td>2.480</td></tr>
+            <tr><td>2026</td><td>Medium</td><td>18</td><td>94.4%</td><td>1</td><td>0</td><td>6.55</td><td>1.499</td></tr>
+            <tr><td>2026</td><td>High</td><td>18</td><td>88.9%</td><td>1</td><td>1</td><td>4.90</td><td>2.620</td></tr>
+            <tr class="sep"><td>2027</td><td>Low</td><td>18</td><td>83.3%</td><td>2</td><td>1</td><td>5.69</td><td>1.596</td></tr>
+            <tr><td>2027</td><td>Medium</td><td>18</td><td>94.4%</td><td>1</td><td>0</td><td>5.58</td><td>1.227</td></tr>
+            <tr><td>2027</td><td>High</td><td>18</td><td>88.9%</td><td>2</td><td>0</td><td>5.72</td><td>2.629</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">Translation and yaw errors are evaluated over successful runs. The clean trajectory is deterministic and is listed once.</p>
+    </div>
+
+    <p class="section-lead" style="margin:2rem auto 0">Residual alignment error and accumulated local-odometry drift therefore degrade reconstruction under the fixed-transform setting. Refining the alignment and correcting odometry drift during mapping are left as future work.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="realworld">
+  <div class="container">
+    <h2 class="section-title">Real-World Experiment</h2>
+    <p class="section-lead">Four sequences span two rooms: A1 to A3, the same room with different object configurations, and B, a larger room.</p>
+
+    <div class="rw-grid">
+      <figure class="reveal">
+        <!-- assets/realworld_a1.png: Fig. 1 of the paper. -->
+        <div class="media-card"><img src="assets/realworld_a1.png" alt="Sequence A1: the Crazyflie with Multi-ranger and Flow decks, RGB reference views, and LGSDF and FP-AIM reconstructions of the whole room, the table region and the wall region." loading="lazy"></div>
+        <figcaption class="caption"><strong>Full-pipeline deployment in sequence A1.</strong> FP-AIM achieves coherent room-scale reconstruction using six ToF beams and onboard EKF odometry from a Crazyflie equipped with (1) a Multi-ranger deck and (2) a Flow deck.</figcaption>
+      </figure>
+
+      <div class="rw-text reveal">
+        <p><strong>Platform.</strong> A Crazyflie 2.1 Brushless provides five Multi-ranger ToF beams (four horizontal, one upward) and a downward Flow-deck ToF beam.</p>
+        <p><strong>Odometry.</strong> A1 uses onboard Flow-deck-aided EKF odometry. A2, A3 and B use ARKit odometry from a rigidly mounted iPhone to reduce scale drift, recorded with a hand-carried rig because of payload limits.</p>
+        <p><strong>Floorplans and protocol.</strong> Floorplans are modeled from on-site wall measurements. Both methods use the same estimated transform; FP-AIM maps after candidate verification, whereas LGSDF uses all frames.</p>
+        <div class="callout">
+          <h3>Repeated alignment trials in B</h3>
+          <p>Without ground-truth poses, five trajectories at about 2 m height are checked with a floorplan-containment test: at least 90% of aligned trajectory samples in floorplan free space, and at least 90% of horizontal-beam endpoints within the map domain. Three of five pass; the other two fall short only on the endpoint criterion.</p>
+          <div class="table-scroll compact-table">
+            <table aria-label="Repeated real-world Stage 1 trials">
+              <thead><tr><th>Trial</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+              <tbody>
+                <tr><td>Trajectory in free space (%)</td><td>98.3</td><td>99.1</td><td>99.6</td><td>100.0</td><td>100.0</td></tr>
+                <tr><td>Endpoints in map domain (%)</td><td>85.7</td><td>92.7</td><td>93.9</td><td>88.7</td><td>94.6</td></tr>
+                <tr><td>Pass</td><td>&ndash;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td>&ndash;</td><td class="yes">&#10003;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mini-note">This test detects gross misalignment but cannot separate transform error from odometry drift.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure style="margin-top:2rem" class="reveal">
+      <!-- assets/realworld_arkit.png: Fig. 5 of the paper. -->
+      <div class="media-card"><img src="assets/realworld_arkit.png" alt="RGB views and LGSDF and FP-AIM reconstructions for sequences A2, A3 (clutter) and B (large room)." loading="lazy"></div>
+      <figcaption class="caption"><strong>Real-world reconstructions for A2, A3, and B using ARKit odometry.</strong> FP-AIM preserves room-scale structures and reconstructs the added clutter in A3, although objects in B remain coarse.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="video">
+  <div class="container">
+    <h2 class="section-title">Supplementary Video</h2>
+    <p class="section-lead">High-resolution version of the submitted supplementary video.</p>
+    <div class="video-frame reveal">
+      <!-- YouTube via the privacy-enhanced nocookie domain, without the ?si= share parameter. -->
+      <iframe src="https://www.youtube-nocookie.com/embed/dGV3IJG0hUM" title="FP-AIM supplementary video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="code">
+  <div class="container">
+    <h2 class="section-title">Code</h2>
+    <div class="code-note reveal">
+      <!-- Add the repository link here once it is public. -->
+      <p>The source code will be released on this page. The repository link will be added here.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="bibtex">
+  <div class="container">
+    <h2 class="section-title">BibTeX</h2>
+    <div class="bib-wrap reveal">
+      <button class="copy-btn" id="copy-bib" type="button">Copy</button>
+      <!-- Add volume, number, pages and doi once IEEE assigns them, and adjust the year if the issue is dated 2027. -->
+      <pre><code id="bib-code">@article{lee2026fpaim,
+  title   = {{FP-AIM}: Floorplan-Aware Alignment and Implicit Mapping
+             for Sparse-Ranging Micro-Quadrotors},
+  author  = {Lee, Jeongeon and Kim, Seongwon and Kim, Pyojin and Joo, Kyungdon},
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2026},
+  note    = {Accepted for publication}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Project page for the IEEE Robotics and Automation Letters paper "FP-AIM: Floorplan-Aware Alignment and Implicit Mapping for Sparse-Ranging Micro-Quadrotors".</p>
+  <p>No analytics are included. The supplementary video uses YouTube's privacy-enhanced embed domain; the interactive viewer runs on a bundled copy of three.js (MIT License).</p>
+</footer>
+
+<script>
+(function(){
+  /* Reveal-on-scroll */
+  const revealTargets=[...document.querySelectorAll('.reveal,.stat-card,.info-card')];
+  if(!('IntersectionObserver' in window)){
+    revealTargets.forEach(el=>el.classList.add('show'));
+  }else{
+    const io=new IntersectionObserver((entries,obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const siblings=revealTargets.indexOf(entry.target);
+          setTimeout(()=>entry.target.classList.add('show'), Math.min((siblings%5)*55,220));
+          obs.unobserve(entry.target);
+        }
+      });
+    },{threshold:.08});
+    revealTargets.forEach(el=>io.observe(el));
+  }
+
+  /* Stat cards */
+  const statCards=[...document.querySelectorAll('.stat-card[data-stat]')];
+  const statDetail=document.getElementById('stat-detail');
+  function toggleStat(card){
+    const selected=card.classList.contains('selected');
+    statCards.forEach(c=>c.classList.remove('selected'));
+    if(selected){statDetail.classList.remove('open');return;}
+    card.classList.add('selected');
+    const src=document.getElementById('stat-'+card.dataset.stat);
+    statDetail.innerHTML=src?src.innerHTML:'';
+    statDetail.classList.add('open');
+  }
+  statCards.forEach(card=>{
+    card.addEventListener('click',()=>toggleStat(card));
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleStat(card);}});
+  });
+
+  /* Interactive method flow */
+  const flowNodes=[...document.querySelectorAll('.flow-node[data-stage]')];
+  const flowDetail=document.getElementById('flow-detail');
+  function showStage(node){
+    flowNodes.forEach(n=>n.classList.toggle('active',n===node));
+    const src=document.getElementById('flow-stage-'+node.dataset.stage);
+    flowDetail.innerHTML=src?src.innerHTML:'';
+  }
+  flowNodes.forEach(node=>{
+    node.addEventListener('click',()=>showStage(node));
+    node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showStage(node);}});
+  });
+  if(flowNodes.length)showStage(flowNodes[0]);
+
+  /* Sticky subnav and active section */
+  const subnav=document.getElementById('subnav');
+  const navLinks=[...subnav.querySelectorAll('a')];
+  const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function navVisibility(){subnav.classList.toggle('visible',window.scrollY>420)}
+  navVisibility();window.addEventListener('scroll',navVisibility,{passive:true});
+  if('IntersectionObserver' in window){
+    const sectionIO=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+        }
+      });
+    },{rootMargin:'-38% 0px -55% 0px'});
+    sections.forEach(s=>sectionIO.observe(s));
+  }
+
+  /* Table II: reconstruction metrics by scene and method (cm) */
+  const METHODS=['nvblox','iSDF','LGSDF','FP-AIM_M','FP-AIM_F'];
+  const COLORS=['#9aa0a8','#7456a7','#3f6fb6','#3d8b74','#8fc4ae'];
+  const SCENES=['Rs_int','Merom_0_int','Ihlen_0_int','Average'];
+  const SHORT=['Rs','Merom','Ihlen','Avg.'];
+  const METRICS=[
+    {id:'sdf',label:'SDF error',rows:[[22.93,13.38,13.98,2.95,2.98],[19.23,8.53,8.31,2.75,3.47],[28.27,16.46,15.66,2.68,2.92],[23.48,12.79,12.65,2.79,3.12]]},
+    {id:'acc',label:'Mesh accuracy',rows:[[5.94,5.32,7.01,3.51,3.61],[6.90,5.90,6.03,4.06,5.24],[6.72,8.20,11.14,4.25,4.43],[6.52,6.47,8.06,3.94,4.43]]},
+    {id:'comp',label:'Mesh completion',rows:[[27.49,12.62,11.76,9.40,9.44],[38.42,12.76,12.30,10.53,10.87],[47.92,14.39,13.86,12.87,12.95],[37.94,13.26,12.64,10.93,11.09]]},
+    {id:'cd',label:'Chamfer distance',rows:[[16.72,8.97,9.39,6.46,6.53],[22.66,9.33,9.17,7.30,8.06],[27.32,11.30,12.50,8.56,8.69],[22.23,9.87,10.35,7.44,7.76]]}
+  ];
+  const canvas=document.getElementById('map-chart');
+  const tbody=document.querySelector('#map-table tbody');
+  const chipHost=document.getElementById('metric-chips');
+  let metric=METRICS[0];
+
+  function niceMax(v){const steps=[5,10,15,20,25,30,40,50,60,80,100];return steps.find(s=>s>=v*1.08)||Math.ceil(v/20)*20;}
+  function drawChart(){
+    if(!canvas)return;
+    const cssW=Math.max(280,canvas.parentElement.clientWidth-32),cssH=330;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.style.width=cssW+'px';canvas.style.height=cssH+'px';
+    canvas.width=Math.round(cssW*dpr);canvas.height=Math.round(cssH*dpr);
+    const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+    const m={l:44,r:10,t:22,b:34},w=cssW-m.l-m.r,h=cssH-m.t-m.b;
+    const top=niceMax(Math.max(...metric.rows.flat())),step=top<=15?5:top<=30?5:10;
+    ctx.clearRect(0,0,cssW,cssH);
+    ctx.font='12px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif';
+    for(let y=0;y<=top;y+=step){
+      const py=m.t+h-(y/top)*h;
+      ctx.strokeStyle=y===0?'#c9cdd3':'#e7e9ec';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(m.l,py+.5);ctx.lineTo(m.l+w,py+.5);ctx.stroke();
+      ctx.fillStyle='#7a818a';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(y,m.l-8,py);
+    }
+    ctx.save();ctx.translate(12,m.t+h/2);ctx.rotate(-Math.PI/2);ctx.fillStyle='#7a818a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('cm',0,0);ctx.restore();
+    const gw=w/SCENES.length,pad=gw*0.13,gap=2,bw=(gw-2*pad-gap*(METHODS.length-1))/METHODS.length;
+    SCENES.forEach((scene,g)=>{
+      const x0=m.l+g*gw+pad;
+      metric.rows[g].forEach((v,i)=>{
+        const x=x0+i*(bw+gap),bh=(v/top)*h,y=m.t+h-bh;
+        ctx.fillStyle=COLORS[i];
+        ctx.beginPath();
+        if(ctx.roundRect)ctx.roundRect(x,y,bw,bh,[Math.min(3,bw/2),Math.min(3,bw/2),0,0]);else ctx.rect(x,y,bw,bh);
+        ctx.fill();
+        if(bw>=30){
+          ctx.fillStyle=i>=3?'#225d4d':'#6f7680';ctx.textAlign='center';ctx.textBaseline='bottom';
+          ctx.font=(i===3?'700 ':'')+'11px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif';
+          ctx.fillText(v.toFixed(2),x+bw/2,y-3);
+        }
+      });
+      ctx.font=(scene==='Average'?'700 ':'')+'12px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif';
+      ctx.fillStyle=scene==='Average'?'#24272b':'#6f7680';ctx.textAlign='center';ctx.textBaseline='top';
+      ctx.fillText(gw<92?SHORT[g]:scene,m.l+g*gw+gw/2,m.t+h+10);
+    });
+  }
+  function fillTable(){
+    tbody.innerHTML=metric.rows.map((row,r)=>{
+      const sorted=[...row].sort((a,b)=>a-b);
+      const cells=row.map((v,i)=>{
+        const cls=[i>=3?'ours':'',v===sorted[0]?'best':v===sorted[1]?'second':''].filter(Boolean).join(' ');
+        return '<td'+(cls?' class="'+cls+'"':'')+'>'+v.toFixed(2)+'</td>';
+      }).join('');
+      return '<tr'+(r===SCENES.length-1?' class="avg"':'')+'><td>'+SCENES[r]+'</td>'+cells+'</tr>';
+    }).join('');
+  }
+  function setMetric(next){
+    metric=next;
+    [...chipHost.children].forEach((b,i)=>b.setAttribute('aria-checked',METRICS[i]===metric?'true':'false'));
+    document.getElementById('map-chart-title').textContent=metric.label+' by scene, cm (lower is better)';
+    fillTable();drawChart();
+  }
+  METRICS.forEach(mt=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='chip';b.setAttribute('role','radio');b.textContent=mt.label;
+    b.addEventListener('click',()=>setMetric(mt));
+    chipHost.appendChild(b);
+  });
+  setMetric(metric);
+
+  /* Drift diagnostics D2 / D3 (review response, Tables 2.5 and 2.7), averaged over three scenes */
+  const LEVELS=['Clean','Low','Medium','High'];
+  const DRIFT=[
+    {label:'SDF error',unit:'cm',d2:[2.83,3.43,4.64,6.99],d3:[3.13,4.25,5.69,7.78]},
+    {label:'Mesh accuracy',unit:'cm',d2:[3.90,5.61,7.73,10.90],d3:[4.51,6.73,9.05,12.18]},
+    {label:'Mesh completion',unit:'cm',d2:[10.92,11.28,11.49,11.78],d3:[11.16,11.34,11.63,11.68]},
+    {label:'Chamfer distance',unit:'cm',d2:[7.41,8.44,9.61,11.34],d3:[7.83,9.04,10.34,11.93]},
+    {label:'Trajectory XY RMSE',unit:'m',d2:[0.000,0.195,0.387,0.767],d3:[0.074,0.312,0.637,1.339]}
+  ];
+  const driftCanvas=document.getElementById('drift-chart');
+  const driftChips=document.getElementById('drift-chips');
+  let drift=DRIFT[0];
+  function niceAxis(max){
+    const step=[0.1,0.2,0.25,0.5,1,2,2.5,5,10,20].find(s=>Math.ceil(max*1.12/s)<=5)||50;
+    return {step,top:Math.ceil(max*1.12/step)*step};
+  }
+  function drawDrift(){
+    if(!driftCanvas)return;
+    const cssW=Math.max(280,driftCanvas.parentElement.clientWidth-32),cssH=320;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    driftCanvas.style.width=cssW+'px';driftCanvas.style.height=cssH+'px';
+    driftCanvas.width=Math.round(cssW*dpr);driftCanvas.height=Math.round(cssH*dpr);
+    const ctx=driftCanvas.getContext('2d');ctx.scale(dpr,dpr);
+    const FONT='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif';
+    const m={l:50,r:24,t:24,b:36},w=cssW-m.l-m.r,h=cssH-m.t-m.b;
+    const {step,top}=niceAxis(Math.max(...drift.d2,...drift.d3));
+    const dec=drift.unit==='m'?3:2,tickDec=step<1?(step<0.25?1:2):0;
+    const X=i=>m.l+w*(0.1+0.8*i/(LEVELS.length-1)),Y=v=>m.t+h-(v/top)*h;
+    ctx.clearRect(0,0,cssW,cssH);
+    ctx.font='12px '+FONT;
+    for(let k=0;k<=Math.round(top/step);k++){
+      const v=k*step,py=Y(v);
+      ctx.strokeStyle=k===0?'#c9cdd3':'#e7e9ec';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(m.l,py+.5);ctx.lineTo(m.l+w,py+.5);ctx.stroke();
+      ctx.fillStyle='#7a818a';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(v.toFixed(tickDec),m.l-8,py);
+    }
+    ctx.save();ctx.translate(13,m.t+h/2);ctx.rotate(-Math.PI/2);ctx.fillStyle='#7a818a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(drift.unit,0,0);ctx.restore();
+    LEVELS.forEach((lv,i)=>{ctx.fillStyle='#6f7680';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(lv,X(i),m.t+h+10);});
+    const series=[{v:drift.d2,c:'#7456a7'},{v:drift.d3,c:'#bf6d38'}];
+    series.forEach(s=>{
+      ctx.strokeStyle=s.c;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.beginPath();
+      s.v.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();
+    });
+    series.forEach((s,k)=>s.v.forEach((v,i)=>{
+      ctx.fillStyle='#fff';ctx.strokeStyle=s.c;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(X(i),Y(v),4.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+      /* the larger value of the pair is labelled above its point, the smaller below */
+      const other=series[1-k].v[i],above=v>other||(v===other&&k===1);
+      ctx.fillStyle=s.c;ctx.font='700 11px '+FONT;ctx.textAlign='center';ctx.textBaseline=above?'bottom':'top';
+      ctx.fillText(v.toFixed(dec),X(i),Y(v)+(above?-8:8));
+    }));
+  }
+  function setDrift(next){
+    drift=next;
+    [...driftChips.children].forEach((b,i)=>b.setAttribute('aria-checked',DRIFT[i]===drift?'true':'false'));
+    document.getElementById('drift-chart-title').textContent=drift.label+' against injected drift level, '+drift.unit+' (lower is better)';
+    drawDrift();
+  }
+  if(driftCanvas){
+    DRIFT.forEach(d=>{
+      const b=document.createElement('button');
+      b.type='button';b.className='chip';b.setAttribute('role','radio');b.textContent=d.label;
+      b.addEventListener('click',()=>setDrift(d));
+      driftChips.appendChild(b);
+    });
+    setDrift(drift);
+  }
+
+  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawChart();drawDrift();},100)});
+
+  /* BibTeX copy */
+  const copyBtn=document.getElementById('copy-bib');
+  if(copyBtn){copyBtn.addEventListener('click',async()=>{
+    const text=document.getElementById('bib-code').innerText;
+    try{await navigator.clipboard.writeText(text);copyBtn.textContent='Copied';setTimeout(()=>copyBtn.textContent='Copy',1200);}catch(_){copyBtn.textContent='Select text';}
+  });}
+})();
+</script>
+<script type="module" src="assets/js/sdf-explorer.js"></script>
 </body>
 </html>
