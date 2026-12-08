@@ -386,6 +386,26 @@
     .runtime-item strong{display:block;font-size:1.05rem}
     .runtime-item span{display:block;color:var(--muted);font-size:.75rem;line-height:1.35;margin-top:.15rem}
 
+    /* Collapsed details */
+    details.more{margin-top:1rem;text-align:center}
+    details.more.left{text-align:left}
+    details.more>*:not(summary){text-align:left}
+    details.more>summary{
+      display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;list-style:none;
+      border:1px solid #dfe2e6;border-radius:999px;background:#fff;
+      padding:.4rem .95rem;font-size:.8rem;font-weight:650;line-height:1.2;color:#535962;
+    }
+    details.more>summary::-webkit-details-marker{display:none}
+    details.more>summary::before{content:"+";font-weight:800;font-size:.95rem;line-height:1}
+    details.more[open]>summary::before{content:"\2212"}
+    details.more>summary:hover{border-color:#aeb5bd}
+    details.more>summary:focus-visible{outline:3px solid #9bb8e8;outline-offset:2px}
+    details.more .opened,details.more[open] .closed{display:none}
+    details.more[open] .opened{display:inline}
+    details.more>.sub-title:first-of-type{margin-top:1.6rem}
+    .rw-list{margin:0 0 1.1rem;padding-left:1.15rem;font-size:.95rem}
+    .rw-list li{margin:.4rem 0}
+
     /* Drift study */
     .card-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
     .card-grid.three .info-card{min-height:0}
@@ -515,22 +535,22 @@
     <div class="stat-grid" id="stat-grid">
       <article class="stat-card" style="--card-accent:#3f6fb6" data-stat="align" tabindex="0">
         <span class="stat-number">85.19%</span>
-        <span class="stat-label">global-alignment success over 405 held-out runs; 77.53% for AMCL and 62.22% for MCL</span>
+        <span class="stat-label">global-alignment success rate (AMCL 77.53%, MCL 62.22%)</span>
         <span class="stat-hint">Details &rsaquo;</span>
       </article>
       <article class="stat-card" style="--card-accent:#3d8b74" data-stat="sdf" tabindex="0">
         <span class="stat-number">2.79 cm</span>
-        <span class="stat-label">average SDF error with ground-truth poses, compared with 12.65 cm for LGSDF</span>
+        <span class="stat-label">average SDF error (LGSDF 12.65 cm)</span>
         <span class="stat-hint">Details &rsaquo;</span>
       </article>
       <article class="stat-card" style="--card-accent:#7456a7" data-stat="chamfer" tabindex="0">
         <span class="stat-number">7.44 cm</span>
-        <span class="stat-label">average Chamfer distance; 9.87 cm for the closest baseline (iSDF)</span>
+        <span class="stat-label">average Chamfer distance (iSDF 9.87 cm)</span>
         <span class="stat-hint">Details &rsaquo;</span>
       </article>
       <article class="stat-card" style="--card-accent:#bf6d38" data-stat="sensing" tabindex="0">
         <span class="stat-number">6 beams &middot; 20 Hz</span>
-        <span class="stat-label">Crazyflie-class sparse ranging: four horizontal beams for alignment, all six for mapping</span>
+        <span class="stat-label">four horizontal beams for alignment, all six for mapping</span>
         <span class="stat-hint">Details &rsaquo;</span>
       </article>
     </div>
@@ -579,8 +599,7 @@
 
 <section class="section" id="contributions">
   <div class="container">
-    <h2 class="section-title">Contributions</h2>
-    <p class="section-lead">Two problems follow from using a floorplan under extreme sensing sparsity: the floorplan frame is independent of the robot's local odometry frame, and the floorplan never matches the scene exactly. FP-AIM addresses both with one structural reference.</p>
+    <h2 class="section-title" style="margin-bottom:2rem">Contributions</h2>
     <div class="card-grid">
       <article class="info-card" style="--card-accent:#3f6fb6">
         <div class="info-index">01</div>
@@ -628,24 +647,18 @@
     </div>
 
     <div class="flow-detail" id="flow-detail"></div>
-    <div hidden id="flow-stage-0"><h3>Particle propagation</h3><p>With gravity-aligned local and world frames and a fixed sensing height, each particle is a 3-DoF world-frame pose hypothesis: horizontal position and yaw. Particles are propagated by planar body-frame motion increments computed from consecutive local odometry poses, with translational and yaw process noise.</p></div>
-    <div hidden id="flow-stage-1"><h3>Sparse-beam measurement update</h3><p>For each horizontal beam, the range predicted from a particle is obtained by SDF-based raycasting on the horizontal floorplan SDF slice at the sensing height. Particle weights use a Gaussian residual likelihood over valid finite-return beams; particles outside the floorplan-valid support are suppressed.</p></div>
-    <div hidden id="flow-stage-2"><h3>Lifecycle validation and recovery</h3><p>Beam support, particle-set cohesion and posterior uniqueness are evaluated with strict and loose thresholds. A strict condition selects the maximum-weight particle as a candidate; the candidate must stay supported over additional motion (0.15 m or 30&deg;) before the transform is computed from its retained pose correspondence. Persistently unsupported tracking (0.3 m or 100&deg;) triggers global reinitialization over floorplan-valid free space.</p></div>
-    <div hidden id="flow-stage-3"><h3>Floorplan-guided initialization</h3><p>Offline, a floorplan-derived 3D SDF is computed on the same regular grid as the mapping anchors, from the signed distance between each anchor and the 3D floorplan mesh. The MLP is regressed once to these values, giving a coherent structural initialization before any online measurement is accumulated.</p></div>
-    <div hidden id="flow-stage-4"><h3>Measurement-driven online update</h3><p>All valid beams, including the two vertical ones, are processed in the world frame. Anchors intersected by a beam are found by Amanatides&ndash;Woo grid traversal; anchors before the endpoint receive positive targets and anchors within the truncation band beyond it receive negative targets. Targets and gradients are integrated with the weighted accumulation rule of LGSDF.</p></div>
-    <div hidden id="flow-stage-5"><h3>Conflict-aware hybrid supervision</h3><p>Each anchor keeps both a floorplan-derived and an observation-accumulated SDF value. Unseen floorplan-informative anchors, and seen anchors near the floorplan structure that do not conflict with it, are supervised by the floorplan value. Measurement-supported conflicts, where the observation is closer than the floorplan-derived field by more than a margin, and all other seen anchors are supervised by the observation, with a higher loss weight on conflicts.</p></div>
+    <div hidden id="flow-stage-0"><h3>Particle propagation</h3><p>Each particle is a 3-DoF world-frame pose hypothesis (horizontal position and yaw), propagated by body-frame motion increments from local odometry with process noise.</p></div>
+    <div hidden id="flow-stage-1"><h3>Sparse-beam measurement update</h3><p>Ranges predicted by SDF-based raycasting on the 2D floorplan SDF are compared with the valid finite-return horizontal beams through a Gaussian residual likelihood.</p></div>
+    <div hidden id="flow-stage-2"><h3>Lifecycle validation and recovery</h3><p>A strict test on beam support, cohesion and uniqueness selects a candidate. A relaxed test must then hold over subsequent motion (0.15 m or 30&deg;) before the transform is estimated from the retained pose pair. Persistent tracking invalidity (0.3 m or 100&deg;) triggers global reinitialization.</p></div>
+    <div hidden id="flow-stage-3"><h3>Floorplan-guided initialization</h3><p>The MLP is warm-started by regressing to a floorplan-derived 3D SDF stored on the anchor grid, before any measurement is accumulated.</p></div>
+    <div hidden id="flow-stage-4"><h3>Measurement-driven online update</h3><p>All valid beams, horizontal and vertical, are traced through the anchor grid in the world frame. Intersected anchors accumulate observation SDF targets, weights and gradients as in LGSDF.</p></div>
+    <div hidden id="flow-stage-5"><h3>Conflict-aware hybrid supervision</h3><p>Unseen anchors, and seen anchors near floorplan structure without a conflict, keep the floorplan target. All other seen anchors use the observation target, with a higher loss weight where sufficiently supported measurements conflict with the floorplan.</p></div>
 
     <figure class="method-figure reveal">
       <!-- assets/method_overview.png: Fig. 2 of the paper. -->
       <div class="media-card"><img src="assets/method_overview.png" alt="Two-stage FP-AIM pipeline: Stage 1 global alignment with a particle filter and a validation and recovery lifecycle, Stage 2 implicit mapping with floorplan-guided initialization and conflict-aware hybrid supervision." loading="lazy"></div>
-      <figcaption class="caption"><strong>Overview of FP-AIM.</strong> Stage 1 estimates the local-to-world transform using a particle filter with odometry-driven propagation, sparse-beam likelihoods based on a 2D floorplan SDF, and a validation and recovery lifecycle. The lifecycle verifies candidate poses over subsequent motion and enables recovery from persistent tracking invalidity. Stage 2 warm-starts a neural SDF from the floorplan-derived 3D SDF, updates anchor states with aligned sparse range observations, and refines the map through conflict-aware hybrid supervision by selecting between floorplan-derived and observation-accumulated SDF targets.</figcaption>
+      <figcaption class="caption"><strong>Overview of FP-AIM.</strong> Stage 1 estimates the local-to-world transform with a particle filter on a 2D floorplan SDF and a validation and recovery lifecycle. Stage 2 refines a floorplan-initialized neural SDF with conflict-aware hybrid supervision.</figcaption>
     </figure>
-
-    <div class="method-note reveal">
-      <div><b>Two views of the same floorplan</b><span>A 2D SDF slice at the sensing height supports sparse-beam localization; a 3D SDF on the anchor grid provides structural supervision for reconstruction. The 3D values stay fixed during online mapping.</span></div>
-      <div><b>Verify before committing</b><span>Posterior concentration at one time step does not guarantee a correct match. The transform is computed from the candidate's retained correspondence, not from the final verification frame, which avoids perturbation by particle drift.</span></div>
-      <div><b>Measurements override on conflict</b><span>Objects absent from the floorplan produce returns closer than the floorplan-derived field. Those anchors switch to observation targets, so local deviations are kept while the room-scale structure is preserved.</span></div>
-    </div>
   </div>
 </section>
 
@@ -654,7 +667,7 @@
 <section class="section" id="explorer">
   <div class="container">
     <h2 class="section-title">Interactive Reconstruction</h2>
-    <p class="section-lead">Drag the mesh to rotate it. Move the slider to sweep a cutting plane through the scene: the mesh opens at the plane and the SDF slices on the right follow it.</p>
+    <p class="section-lead">Drag to rotate. Move the slider to cut the mesh and see the SDF slices at that plane.</p>
 
     <!-- Data: assets/viewer/scenes.json plus one .glb mesh and one SDF mosaic .png per scene and method.
          Generate them with tools/export_viewer_assets.py. Meshes must contain geometry only (no creator metadata). -->
@@ -721,7 +734,7 @@
 <section class="section" id="alignment">
   <div class="container">
     <h2 class="section-title">Global Alignment From Four Horizontal Beams</h2>
-    <p class="section-lead">All particle-filter variants share the same floorplan SDF, odometry, range observations, particle budget, sensing horizon and likelihood form. The baselines declare convergence when the candidate-selection condition is satisfied; FP-AIM uses that condition only to select a candidate and declares convergence after verifying it over subsequent motion.</p>
+    <p class="section-lead">Compared with MCL and AMCL under the same floorplan SDF, odometry, range observations and particle budget.</p>
 
     <div class="protocol-strip reveal">
       <div class="protocol-item"><strong>3 scenes</strong><span>OmniGibson: Rs_int, Merom_0_int, Ihlen_0_int</span></div>
@@ -747,7 +760,9 @@
       </div>
     </div>
 
-    <div class="table-scroll reveal">
+    <details class="more">
+      <summary><span class="closed">Show full table</span><span class="opened">Hide table</span></summary>
+      <div class="table-scroll">
       <table aria-label="Quantitative results for global alignment">
         <thead><tr><th>Method</th><th>Success (%) &uarr;</th><th>False conv. (%) &darr;</th><th>Non-conv. (%) &darr;</th><th>Failure (%) &darr;</th><th>Conv. frames &darr;</th><th>Trans. err. (m) &darr;</th><th>Rot. err. (deg) &darr;</th></tr></thead>
         <tbody>
@@ -757,12 +772,13 @@
         </tbody>
       </table>
     </div>
-    <p class="table-note">Mean &plusmn; standard deviation across seeds. Best in bold, second-best underlined. Convergence frames and pose errors are measured at the convergence declaration; MCL declares convergence in fewer frames among successful trials but has the highest false-convergence and non-convergence rates.</p>
+      <p class="table-note">Mean &plusmn; standard deviation across seeds. Best in bold, second-best underlined. Convergence frames and pose errors are averaged over successful trials.</p>
+    </details>
 
     <figure class="fig-narrow reveal">
       <!-- assets/alignment_lifecycle.png: Fig. 3 of the paper. -->
       <div class="media-card"><img src="assets/alignment_lifecycle.png" alt="Timeline of one global-alignment run with four particle snapshots: incorrect initial hypothesis, recovery by global reinitialization, candidate selection, and verification." loading="lazy"></div>
-      <figcaption class="caption"><strong>Representative alignment lifecycle on Merom_0_int at a sensing height of about 0.3 m.</strong> The timeline and particle snapshots show (A) an incorrect initial hypothesis, (B) recovery by global reinitialization, (C) candidate selection, and (D) successful verification. The transform is estimated from the retained candidate pose (C), and pose errors are measured against the corresponding ground-truth poses.</figcaption>
+      <figcaption class="caption"><strong>Alignment lifecycle on Merom_0_int.</strong> (A) Incorrect initial hypothesis, (B) recovery by global reinitialization, (C) candidate selection, (D) verification. The transform is estimated from the candidate pose retained at (C).</figcaption>
     </figure>
   </div>
 </section>
@@ -772,7 +788,7 @@
 <section class="section" id="mapping">
   <div class="container">
     <h2 class="section-title">Reconstruction From Six Range Beams</h2>
-    <p class="section-lead">The baselines are measurement-only SDF mappers adapted to six-beam range input and evaluated with ground-truth world-frame poses. FP-AIM_M uses the same poses and range streams, isolating reconstruction from alignment and odometry errors; FP-AIM_F is the integrated pipeline using the estimated local-to-world transform.</p>
+    <p class="section-lead">nvblox, iSDF and LGSDF use ground-truth poses. FP-AIM_M uses the same poses; FP-AIM_F uses the estimated local-to-world transform.</p>
 
     <div class="chart-wrap reveal">
       <div class="chart-head">
@@ -789,13 +805,16 @@
       </div>
     </div>
 
-    <div class="table-scroll reveal">
+    <details class="more">
+      <summary><span class="closed">Show table</span><span class="opened">Hide table</span></summary>
+      <div class="table-scroll">
       <table aria-label="Quantitative 3D reconstruction results" id="map-table">
         <thead><tr><th>Scene</th><th>nvblox</th><th>iSDF</th><th>LGSDF</th><th>FP-AIM_M</th><th>FP-AIM_F</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="table-note">Values in cm, lower is better, averaged over three seeds. Best in bold, second-best underlined. SDF error is evaluated at 10<sup>6</sup> query points shared by all methods, with zero assigned to unknown nvblox ESDF queries. Meshes are extracted from the implicit SDF maps on a regular 256<sup>3</sup> grid; for nvblox, the mesh comes from its TSDF map.</p>
+      <p class="table-note">In cm, lower is better, averaged over three seeds. Best in bold, second-best underlined. Zero is assigned to unknown nvblox ESDF queries.</p>
+    </details>
 
     <figure style="margin-top:2rem" class="reveal">
       <!-- assets/qualitative_sim.png: Fig. 4 of the paper. -->
@@ -810,12 +829,11 @@
 <section class="section" id="ablations">
   <div class="container">
     <h2 class="section-title">What Each Component Contributes</h2>
-    <p class="section-lead">An ablation of the alignment lifecycle, and a controlled mapping comparison that separates the information supplied by the floorplan from the mechanism used to retain it during mapping.</p>
+    <p class="section-lead">An ablation of the alignment lifecycle and a controlled mapping comparison.</p>
 
     <div class="two-col">
       <div class="callout reveal">
         <h3>Alignment lifecycle</h3>
-        <p>Candidate verification reduces false convergence from 16.79% to 9.63% and increases success from 82.72% to 85.19%, despite increased non-convergence. Without global reinitialization, an established recovery mechanism, success falls to 55.56%.</p>
         <div class="table-scroll compact-table">
           <table aria-label="Ablation of the alignment lifecycle">
             <thead><tr><th>Variant</th><th>Succ. &uarr;</th><th>False conv. &darr;</th><th>Non-conv. &darr;</th><th>Failure &darr;</th></tr></thead>
@@ -826,12 +844,11 @@
             </tbody>
           </table>
         </div>
-        <p class="mini-note">Mean across seeds, in % of test runs; best in bold. Verification reduces premature acceptance of incorrect pose hypotheses.</p>
+        <p class="mini-note">% of test runs, mean across seeds. Candidate verification cuts false convergence from 16.79% to 9.63%. Without recovery, success falls to 55.56%.</p>
       </div>
 
       <div class="callout reveal">
         <h3>Controlled mapping comparison</h3>
-        <p>All configurations use ground-truth poses and every frame for optimization. SDF error is split into anchors that valid range beams intersect (observed) and those they do not (unobserved).</p>
         <div class="table-scroll compact-table">
           <table aria-label="Controlled mapping comparison averaged over three scenes and three seeds">
             <thead><tr><th>Method</th><th>Obs. SDF &darr;</th><th>Unobs. SDF &darr;</th><th>All SDF &darr;</th><th>Chamfer &darr;</th></tr></thead>
@@ -846,20 +863,19 @@
             </tbody>
           </table>
         </div>
-        <p class="mini-note">In cm, averaged over three scenes and three seeds; best in bold. CHS: conflict-aware hybrid supervision. The raw floorplan-derived SDF is evaluated without optimization. Floorplan initialization alone gives little improvement over LGSDF, whereas removing CHS raises the unobserved-region SDF error from 2.64 to 13.97 cm: the floorplan-derived constraints have to be retained during online refinement.</p>
+        <p class="mini-note">In cm, three scenes and three seeds, ground-truth poses. Obs. and Unobs.: anchors with and without beam intersections. Removing conflict-aware hybrid supervision (CHS) raises the unobserved-region error from 2.64 to 13.97 cm.</p>
       </div>
     </div>
 
     <div class="callout reveal" style="margin-top:1.4rem">
       <h3>Runtime</h3>
-      <p>Timings of the online modules on an offboard server with an AMD Threadripper 7960X CPU, 128 GB RAM and an NVIDIA RTX 4090 GPU. The range stream runs at 20 Hz.</p>
       <div class="runtime-grid">
         <div class="runtime-item"><strong>29.67 ms</strong><span>global alignment per frame</span></div>
         <div class="runtime-item"><strong>33.7 Hz</strong><span>alignment rate</span></div>
         <div class="runtime-item"><strong>55.70 ms</strong><span>online mapping per update</span></div>
         <div class="runtime-item"><strong>18.0 Hz</strong><span>mapping rate</span></div>
       </div>
-      <p class="mini-note">These timings exclude the floorplan warm-start and evaluation-only mesh extraction.</p>
+      <p class="mini-note">Offboard server with an NVIDIA RTX 4090 GPU; the range stream runs at 20 Hz. Excludes floorplan warm-start and mesh extraction.</p>
     </div>
   </div>
 </section>
@@ -869,38 +885,34 @@
 <section class="section" id="drift">
   <div class="container">
     <h2 class="section-title">Sensitivity to Odometry Drift</h2>
-    <p class="section-lead">FP-AIM estimates the local-to-world transform once and holds it fixed during mapping, so local-odometry drift that accumulates afterwards is not corrected. Three controlled diagnostics, D1 to D3, measure what that drift does to each stage and to the full pipeline. The paper summarizes D3; the complete results below come from the review response.</p>
+    <p class="section-lead">The local-to-world transform is estimated once and held fixed during mapping, so later odometry drift is not corrected. Three controlled diagnostics from the review response measure its effect.</p>
 
     <div class="protocol-strip reveal">
-      <div class="protocol-item"><strong>10 Hz</strong><span>Gaussian noise on every 0.1-s forward, left and yaw increment, then accumulated</span></div>
-      <div class="protocol-item"><strong>Low</strong><span>0.25 cm per horizontal axis, 0.05&deg; yaw per increment</span></div>
-      <div class="protocol-item"><strong>Medium</strong><span>0.50 cm per horizontal axis, 0.10&deg; yaw per increment</span></div>
-      <div class="protocol-item"><strong>High</strong><span>1.00 cm per horizontal axis, 0.20&deg; yaw per increment</span></div>
+      <div class="protocol-item"><strong>10 Hz</strong><span>Gaussian noise on every 0.1-s motion increment, accumulated</span></div>
+      <div class="protocol-item"><strong>Low</strong><span>0.25 cm per horizontal axis, 0.05&deg; yaw</span></div>
+      <div class="protocol-item"><strong>Medium</strong><span>0.50 cm per horizontal axis, 0.10&deg; yaw</span></div>
+      <div class="protocol-item"><strong>High</strong><span>1.00 cm per horizontal axis, 0.20&deg; yaw</span></div>
     </div>
-    <p class="table-note" style="text-align:center;margin:-.6rem 0 1.6rem">Within each scene and episode, the three levels use the same noise samples scaled by one, two and four, which isolates the effect of perturbation magnitude.</p>
 
     <div class="card-grid three">
       <article class="info-card" style="--card-accent:#3f6fb6">
         <div class="info-index">D1</div>
         <h3>Stage 1 alignment only</h3>
-        <p>Drift is applied during global alignment. Over 18 runs per level and two noise realizations, the success rate stays between 83.3% and 94.4%, with no consistent monotonic trend in success or alignment error.</p>
+        <p>Drift during global alignment. Success stays between 83.3% and 94.4%, with no monotonic trend.</p>
       </article>
       <article class="info-card" style="--card-accent:#7456a7">
         <div class="info-index">D2</div>
         <h3>Stage 2 mapping only</h3>
-        <p>Stage 1 is bypassed and the accumulated pose error is applied to nominally world-aligned mapping poses. From clean to high drift, SDF error rises from 2.83 to 6.99 cm and Chamfer distance from 7.41 to 11.34 cm.</p>
+        <p>Drift on world-aligned mapping poses. SDF error rises from 2.83 to 6.99 cm.</p>
       </article>
       <article class="info-card" style="--card-accent:#bf6d38">
         <div class="info-index">D3</div>
         <h3>Full pipeline, fixed transform</h3>
-        <p>Stage 1 runs under each drift level, and its transform is then held fixed while the local poses keep drifting during mapping. All 12 runs reach verified convergence, yet SDF error rises from 3.13 to 7.78 cm.</p>
+        <p>Stage 1 runs under drift and its transform is then held fixed. All 12 runs converge, yet SDF error rises from 3.13 to 7.78 cm.</p>
       </article>
     </div>
 
-    <h3 class="sub-title">D3: the full two-stage pipeline with a fixed transform</h3>
-    <p class="section-lead" style="margin-bottom:1.4rem">All 12 runs (3 scenes &times; 4 drift levels) achieve verified Stage 1 convergence and produce maps. The clean D3 condition already contains the residual error of the estimated transform, whereas clean D2 uses the nominal world-aligned trajectory. From the clean to the high-drift condition, the mean horizontal trajectory RMSE of the mapping input grows from 0.074 to 1.339 m, SDF error from 3.13 to 7.78 cm, and Chamfer distance from 7.83 to 11.93 cm.</p>
-
-    <div class="chart-wrap reveal">
+    <div class="chart-wrap reveal" style="margin-top:1.6rem">
       <div class="chart-head">
         <span class="chart-title" id="drift-chart-title"></span>
         <div class="chips" id="drift-chips" role="radiogroup" aria-label="Drift metric"></div>
@@ -912,8 +924,16 @@
       </div>
     </div>
 
-    <div class="table-scroll reveal">
-      <table aria-label="D2 and D3 drift diagnostics averaged over three scenes">
+    <figure class="fig-mid reveal">
+      <div class="media-card"><img src="assets/drift_d3_reconstructions.png" alt="D3 reconstructions of Merom_0_int, Rs_int and Ihlen_0_int at the clean, low, medium and high drift levels." loading="lazy"></div>
+      <figcaption class="caption"><strong>D3 reconstructions across the four drift levels.</strong> As drift increases, surfaces become distorted, duplicated or displaced, because the fixed transform does not compensate for it.</figcaption>
+    </figure>
+
+    <details class="more" style="margin-top:1.6rem">
+      <summary><span class="closed">Show tables and trajectories</span><span class="opened">Hide details</span></summary>
+      <h3 class="sub-title">D2 and D3: trajectory and mapping errors</h3>
+      <div class="table-scroll">
+        <table aria-label="D2 and D3 drift diagnostics averaged over three scenes">
         <thead><tr><th>Test</th><th>Level</th><th>XY RMSE (m)</th><th>Final XY (m)</th><th>Final yaw (&deg;)</th><th>SDF (cm)</th><th>Accuracy (cm)</th><th>Completion (cm)</th><th>Chamfer (cm)</th><th>Alignment</th></tr></thead>
         <tbody>
           <tr><td>D2</td><td>Clean</td><td>0.000</td><td>0.000</td><td>0.000</td><td>2.83</td><td>3.90</td><td>10.92</td><td>7.41</td><td>&ndash;</td></tr>
@@ -926,23 +946,16 @@
           <tr><td>D3</td><td>High</td><td>1.339</td><td>2.105</td><td>10.632</td><td>7.78</td><td>12.18</td><td>11.68</td><td>11.93</td><td>3/3</td></tr>
         </tbody>
       </table>
-    </div>
-    <p class="table-note">Averaged over the three scenes. For D2 the trajectory columns give the injected drift relative to the nominal trajectory; for D3 they give the actual Stage 2 mapping input relative to ground truth. Alignment: scenes with verified Stage 1 convergence.</p>
+      </div>
+      <p class="table-note">Averaged over the three scenes. Trajectory columns: injected drift relative to the nominal trajectory for D2, actual Stage 2 mapping input relative to ground truth for D3. The three levels use the same noise samples scaled by one, two and four.</p>
 
-    <figure class="fig-mid reveal">
-      <div class="media-card"><img src="assets/drift_trajectories.png" alt="Top-view trajectories for Rs_int, Merom_0_int and Ihlen_0_int: ground truth against the low-drift mapping input (top row) and the high-drift mapping input (bottom row)." loading="lazy"></div>
-      <figcaption class="caption"><strong>Drift accumulating in the Stage 2 mapping input when the Stage 1 transform stays fixed.</strong> Top row: ground-truth trajectory against the low-drift mapping input. Bottom row: against the high-drift input. Each mapping-input trajectory is obtained by applying the run-specific, fixed local-to-world transform to the subsequent drifting local poses. The medium level is omitted for clarity.</figcaption>
-    </figure>
+      <figure class="fig-mid">
+        <div class="media-card"><img src="assets/drift_trajectories.png" alt="Top-view trajectories for Rs_int, Merom_0_int and Ihlen_0_int: ground truth against the low-drift mapping input (top row) and the high-drift mapping input (bottom row)." loading="lazy"></div>
+        <figcaption class="caption"><strong>Stage 2 mapping input under a fixed Stage 1 transform.</strong> Ground truth against the low-drift (top) and high-drift (bottom) input.</figcaption>
+      </figure>
 
-    <figure class="fig-mid reveal">
-      <div class="media-card"><img src="assets/drift_d3_reconstructions.png" alt="D3 reconstructions of Merom_0_int, Rs_int and Ihlen_0_int at the clean, low, medium and high drift levels." loading="lazy"></div>
-      <figcaption class="caption"><strong>D3 reconstructions across the four drift levels.</strong> The clean condition retains a coherent scene structure. As odometry drift increases, the reconstructions show progressively greater spatial distortion and duplicated or displaced surfaces, because the fixed local-to-world transform does not compensate for subsequent drift in the Stage 2 mapping poses.</figcaption>
-    </figure>
-
-    <div class="callout reveal" style="margin-top:2rem">
-      <h3>D1: alignment under drift</h3>
-      <p>A possible explanation for the absence of a monotonic trend is that particle weighting and resampling concentrate the belief on hypotheses consistent with the range observations, while recovery renews hypothesis exploration and candidate verification suppresses premature acceptance. Alignment errors are averaged over successful runs only, so changes in the successful subset also contribute.</p>
-      <div class="table-scroll compact-table">
+      <h3 class="sub-title">D1: alignment under drift</h3>
+      <div class="table-scroll">
         <table aria-label="D1 Stage 1 alignment-only drift stress test">
           <thead><tr><th>Seed</th><th>Level</th><th>Runs</th><th>Success</th><th>False conv.</th><th>Non-conv.</th><th>XY error (cm)</th><th>Yaw error (&deg;)</th></tr></thead>
           <tbody>
@@ -956,10 +969,8 @@
           </tbody>
         </table>
       </div>
-      <p class="mini-note">Translation and yaw errors are evaluated over successful runs. The clean trajectory is deterministic and is listed once.</p>
-    </div>
-
-    <p class="section-lead" style="margin:2rem auto 0">Residual alignment error and accumulated local-odometry drift therefore degrade reconstruction under the fixed-transform setting. Refining the alignment and correcting odometry drift during mapping are left as future work.</p>
+      <p class="table-note">Errors are averaged over successful runs. The clean trajectory is deterministic and is listed once.</p>
+    </details>
   </div>
 </section>
 
@@ -968,22 +979,24 @@
 <section class="section" id="realworld">
   <div class="container">
     <h2 class="section-title">Real-World Experiment</h2>
-    <p class="section-lead">Four sequences span two rooms: A1 to A3, the same room with different object configurations, and B, a larger room.</p>
+    <p class="section-lead">Four sequences in two rooms: A1 to A3 with different object configurations, and B, a larger room.</p>
 
     <div class="rw-grid">
       <figure class="reveal">
         <!-- assets/realworld_a1.png: Fig. 1 of the paper. -->
         <div class="media-card"><img src="assets/realworld_a1.png" alt="Sequence A1: the Crazyflie with Multi-ranger and Flow decks, RGB reference views, and LGSDF and FP-AIM reconstructions of the whole room, the table region and the wall region." loading="lazy"></div>
-        <figcaption class="caption"><strong>Full-pipeline deployment in sequence A1.</strong> FP-AIM achieves coherent room-scale reconstruction using six ToF beams and onboard EKF odometry from a Crazyflie equipped with (1) a Multi-ranger deck and (2) a Flow deck.</figcaption>
+        <figcaption class="caption"><strong>Sequence A1.</strong> Coherent room-scale reconstruction from six ToF beams and onboard EKF odometry.</figcaption>
       </figure>
 
       <div class="rw-text reveal">
-        <p><strong>Platform.</strong> A Crazyflie 2.1 Brushless provides five Multi-ranger ToF beams (four horizontal, one upward) and a downward Flow-deck ToF beam.</p>
-        <p><strong>Odometry.</strong> A1 uses onboard Flow-deck-aided EKF odometry. A2, A3 and B use ARKit odometry from a rigidly mounted iPhone to reduce scale drift, recorded with a hand-carried rig because of payload limits.</p>
-        <p><strong>Floorplans and protocol.</strong> Floorplans are modeled from on-site wall measurements. Both methods use the same estimated transform; FP-AIM maps after candidate verification, whereas LGSDF uses all frames.</p>
-        <div class="callout">
-          <h3>Repeated alignment trials in B</h3>
-          <p>Without ground-truth poses, five trajectories at about 2 m height are checked with a floorplan-containment test: at least 90% of aligned trajectory samples in floorplan free space, and at least 90% of horizontal-beam endpoints within the map domain. Three of five pass; the other two fall short only on the endpoint criterion.</p>
+        <ul class="rw-list">
+          <li><strong>Platform.</strong> Crazyflie 2.1 Brushless with six ToF beams: four horizontal, one upward, one downward.</li>
+          <li><strong>Odometry.</strong> Onboard Flow-deck EKF for A1; ARKit from a mounted iPhone on a hand-carried rig for A2, A3 and B.</li>
+          <li><strong>Protocol.</strong> Floorplans come from on-site wall measurements. Both methods use the same estimated transform.</li>
+          <li><strong>Repeated trials.</strong> In B, three of five alignment trials pass a floorplan-containment test.</li>
+        </ul>
+        <details class="more left">
+          <summary><span class="closed">Show the five trials</span><span class="opened">Hide trials</span></summary>
           <div class="table-scroll compact-table">
             <table aria-label="Repeated real-world Stage 1 trials">
               <thead><tr><th>Trial</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
@@ -994,15 +1007,15 @@
               </tbody>
             </table>
           </div>
-          <p class="mini-note">This test detects gross misalignment but cannot separate transform error from odometry drift.</p>
-        </div>
+          <p class="mini-note">A trial passes when at least 90% of aligned trajectory samples lie in floorplan free space and at least 90% of horizontal-beam endpoints lie within the map domain. The test detects gross misalignment only.</p>
+        </details>
       </div>
     </div>
 
     <figure style="margin-top:2rem" class="reveal">
       <!-- assets/realworld_arkit.png: Fig. 5 of the paper. -->
       <div class="media-card"><img src="assets/realworld_arkit.png" alt="RGB views and LGSDF and FP-AIM reconstructions for sequences A2, A3 (clutter) and B (large room)." loading="lazy"></div>
-      <figcaption class="caption"><strong>Real-world reconstructions for A2, A3, and B using ARKit odometry.</strong> FP-AIM preserves room-scale structures and reconstructs the added clutter in A3, although objects in B remain coarse.</figcaption>
+      <figcaption class="caption"><strong>A2, A3 and B with ARKit odometry.</strong> FP-AIM preserves room-scale structure and reconstructs the added clutter in A3; objects in B remain coarse.</figcaption>
     </figure>
   </div>
 </section>
