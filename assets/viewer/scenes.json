@@ -5,6 +5,7 @@
     "max": 2.0
   },
   "reference": "gt",
+  "default": "fpaim_m",
   "scenes": [
     {
       "id": "Rs_int",
@@ -13,164 +14,158 @@
         {
           "id": "nvblox",
           "label": "nvblox",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Rs_int_partial_sdf.png",
+            "src": "Rs_int/nvblox_sdf.png",
             "dims": [
-              160,
-              143,
-              68
+              198,
+              256,
+              97
             ],
-            "cols": 8,
+            "cols": 12,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -4.4817,
+              -4.6333,
+              -0.4667
             ],
             "max": [
-              7.2,
-              6.4,
-              2.9
+              2.3877,
+              4.2393,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Rs_int.glb"
+          "mesh": "Rs_int/nvblox.glb"
         },
         {
           "id": "isdf",
           "label": "iSDF",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Rs_int_sdf.png",
+            "src": "Rs_int/isdf_sdf.png",
             "dims": [
-              160,
-              143,
-              68
+              198,
+              256,
+              97
             ],
-            "cols": 8,
+            "cols": 12,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -4.4817,
+              -4.6333,
+              -0.4667
             ],
             "max": [
-              7.2,
-              6.4,
-              2.9
+              2.3877,
+              4.2393,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Rs_int.glb"
+          "mesh": "Rs_int/isdf.glb"
         },
         {
           "id": "lgsdf",
           "label": "LGSDF",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Rs_int_sdf.png",
+            "src": "Rs_int/lgsdf_sdf.png",
             "dims": [
-              160,
-              143,
-              68
+              198,
+              256,
+              97
             ],
-            "cols": 8,
+            "cols": 12,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -4.4817,
+              -4.6333,
+              -0.4667
             ],
             "max": [
-              7.2,
-              6.4,
-              2.9
+              2.3877,
+              4.2393,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Rs_int.glb"
+          "mesh": "Rs_int/lgsdf.glb"
         },
         {
           "id": "fpaim_m",
           "label": "FP-AIM_M",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Rs_int_sdf.png",
+            "src": "Rs_int/fpaim_m_sdf.png",
             "dims": [
-              160,
-              143,
-              68
+              198,
+              256,
+              97
             ],
-            "cols": 8,
+            "cols": 12,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -4.4817,
+              -4.6333,
+              -0.4667
             ],
             "max": [
-              7.2,
-              6.4,
-              2.9
+              2.3877,
+              4.2393,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Rs_int.glb"
+          "mesh": "Rs_int/fpaim_m.glb"
         },
         {
           "id": "fpaim_f",
           "label": "FP-AIM_F",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Rs_int_sdf.png",
+            "src": "Rs_int/fpaim_f_sdf.png",
             "dims": [
-              160,
-              143,
-              68
+              198,
+              256,
+              97
             ],
-            "cols": 8,
+            "cols": 12,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -4.4817,
+              -4.6333,
+              -0.4667
             ],
             "max": [
-              7.2,
-              6.4,
-              2.9
+              2.3877,
+              4.2393,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Rs_int.glb"
+          "mesh": "Rs_int/fpaim_f.glb"
         },
         {
           "id": "gt",
           "label": "GT",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Rs_int_sdf.png",
+            "src": "Rs_int/gt_sdf.png",
             "dims": [
-              160,
-              143,
-              68
+              198,
+              256,
+              97
             ],
-            "cols": 8,
+            "cols": 12,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -4.4817,
+              -4.6333,
+              -0.4667
             ],
             "max": [
-              7.2,
-              6.4,
-              2.9
+              2.3877,
+              4.2393,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Rs_int.glb"
+          "mesh": "Rs_int/gt.glb"
         }
       ]
     },
@@ -181,164 +176,158 @@
         {
           "id": "nvblox",
           "label": "nvblox",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Merom_0_int_partial_sdf.png",
+            "src": "Merom_0_int/nvblox_sdf.png",
             "dims": [
-              160,
-              129,
-              46
+              167,
+              256,
+              64
             ],
-            "cols": 7,
+            "cols": 10,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -3.1379,
+              -2.6057,
+              -0.4667
             ],
             "max": [
-              10.8,
-              8.6,
-              2.9
+              5.6386,
+              10.905,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Merom_0_int.glb"
+          "mesh": "Merom_0_int/nvblox.glb"
         },
         {
           "id": "isdf",
           "label": "iSDF",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Merom_0_int_sdf.png",
+            "src": "Merom_0_int/isdf_sdf.png",
             "dims": [
-              160,
-              129,
-              46
+              167,
+              256,
+              64
             ],
-            "cols": 7,
+            "cols": 10,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -3.1379,
+              -2.6057,
+              -0.4667
             ],
             "max": [
-              10.8,
-              8.6,
-              2.9
+              5.6386,
+              10.905,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Merom_0_int.glb"
+          "mesh": "Merom_0_int/isdf.glb"
         },
         {
           "id": "lgsdf",
           "label": "LGSDF",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Merom_0_int_sdf.png",
+            "src": "Merom_0_int/lgsdf_sdf.png",
             "dims": [
-              160,
-              129,
-              46
+              167,
+              256,
+              64
             ],
-            "cols": 7,
+            "cols": 10,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -3.1379,
+              -2.6057,
+              -0.4667
             ],
             "max": [
-              10.8,
-              8.6,
-              2.9
+              5.6386,
+              10.905,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Merom_0_int.glb"
+          "mesh": "Merom_0_int/lgsdf.glb"
         },
         {
           "id": "fpaim_m",
           "label": "FP-AIM_M",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Merom_0_int_sdf.png",
+            "src": "Merom_0_int/fpaim_m_sdf.png",
             "dims": [
-              160,
-              129,
-              46
+              167,
+              256,
+              64
             ],
-            "cols": 7,
+            "cols": 10,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -3.1379,
+              -2.6057,
+              -0.4667
             ],
             "max": [
-              10.8,
-              8.6,
-              2.9
+              5.6386,
+              10.905,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Merom_0_int.glb"
+          "mesh": "Merom_0_int/fpaim_m.glb"
         },
         {
           "id": "fpaim_f",
           "label": "FP-AIM_F",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Merom_0_int_sdf.png",
+            "src": "Merom_0_int/fpaim_f_sdf.png",
             "dims": [
-              160,
-              129,
-              46
+              167,
+              256,
+              64
             ],
-            "cols": 7,
+            "cols": 10,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -3.1379,
+              -2.6057,
+              -0.4667
             ],
             "max": [
-              10.8,
-              8.6,
-              2.9
+              5.6386,
+              10.905,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Merom_0_int.glb"
+          "mesh": "Merom_0_int/fpaim_f.glb"
         },
         {
           "id": "gt",
           "label": "GT",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Merom_0_int_sdf.png",
+            "src": "Merom_0_int/gt_sdf.png",
             "dims": [
-              160,
-              129,
-              46
+              167,
+              256,
+              64
             ],
-            "cols": 7,
+            "cols": 10,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -3.1379,
+              -2.6057,
+              -0.4667
             ],
             "max": [
-              10.8,
-              8.6,
-              2.9
+              5.6386,
+              10.905,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Merom_0_int.glb"
+          "mesh": "Merom_0_int/gt.glb"
         }
       ]
     },
@@ -349,167 +338,160 @@
         {
           "id": "nvblox",
           "label": "nvblox",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Ihlen_0_int_partial_sdf.png",
+            "src": "Ihlen_0_int/nvblox_sdf.png",
             "dims": [
-              160,
-              110,
-              33
+              212,
+              256,
+              61
             ],
-            "cols": 5,
+            "cols": 9,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -5.7932,
+              -2.4076,
+              -0.4667
             ],
             "max": [
-              15.4,
-              10.4,
-              2.9
+              5.9097,
+              11.7051,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Ihlen_0_int.glb"
+          "mesh": "Ihlen_0_int/nvblox.glb"
         },
         {
           "id": "isdf",
           "label": "iSDF",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Ihlen_0_int_sdf.png",
+            "src": "Ihlen_0_int/isdf_sdf.png",
             "dims": [
-              160,
-              110,
-              33
+              212,
+              256,
+              61
             ],
-            "cols": 5,
+            "cols": 9,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -5.7932,
+              -2.4076,
+              -0.4667
             ],
             "max": [
-              15.4,
-              10.4,
-              2.9
+              5.9097,
+              11.7051,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Ihlen_0_int.glb"
+          "mesh": "Ihlen_0_int/isdf.glb"
         },
         {
           "id": "lgsdf",
           "label": "LGSDF",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Ihlen_0_int_sdf.png",
+            "src": "Ihlen_0_int/lgsdf_sdf.png",
             "dims": [
-              160,
-              110,
-              33
+              212,
+              256,
+              61
             ],
-            "cols": 5,
+            "cols": 9,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -5.7932,
+              -2.4076,
+              -0.4667
             ],
             "max": [
-              15.4,
-              10.4,
-              2.9
+              5.9097,
+              11.7051,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Ihlen_0_int.glb"
+          "mesh": "Ihlen_0_int/lgsdf.glb"
         },
         {
           "id": "fpaim_m",
           "label": "FP-AIM_M",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Ihlen_0_int_sdf.png",
+            "src": "Ihlen_0_int/fpaim_m_sdf.png",
             "dims": [
-              160,
-              110,
-              33
+              212,
+              256,
+              61
             ],
-            "cols": 5,
+            "cols": 9,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -5.7932,
+              -2.4076,
+              -0.4667
             ],
             "max": [
-              15.4,
-              10.4,
-              2.9
+              5.9097,
+              11.7051,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Ihlen_0_int.glb"
+          "mesh": "Ihlen_0_int/fpaim_m.glb"
         },
         {
           "id": "fpaim_f",
           "label": "FP-AIM_F",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Ihlen_0_int_sdf.png",
+            "src": "Ihlen_0_int/fpaim_f_sdf.png",
             "dims": [
-              160,
-              110,
-              33
+              212,
+              256,
+              61
             ],
-            "cols": 5,
+            "cols": 9,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -5.7932,
+              -2.4076,
+              -0.4667
             ],
             "max": [
-              15.4,
-              10.4,
-              2.9
+              5.9097,
+              11.7051,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Ihlen_0_int.glb"
+          "mesh": "Ihlen_0_int/fpaim_f.glb"
         },
         {
           "id": "gt",
           "label": "GT",
-          "placeholder": true,
           "sdf": {
-            "src": "placeholder/Ihlen_0_int_sdf.png",
+            "src": "Ihlen_0_int/gt_sdf.png",
             "dims": [
-              160,
-              110,
-              33
+              212,
+              256,
+              61
             ],
-            "cols": 5,
+            "cols": 9,
             "min": [
-              -0.4,
-              -0.4,
-              -0.3
+              -5.7932,
+              -2.4076,
+              -0.4667
             ],
             "max": [
-              15.4,
-              10.4,
-              2.9
+              5.9097,
+              11.7051,
+              2.8667
             ],
             "vmin": -1.0,
             "vmax": 2.0
           },
-          "mesh": "placeholder/Ihlen_0_int.glb"
+          "mesh": "Ihlen_0_int/gt.glb"
         }
       ]
     }
-  ],
-  "default": "fpaim_m"
+  ]
 }
